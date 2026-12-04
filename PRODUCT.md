@@ -45,7 +45,7 @@ The name is Ejovwo Obahor. The playful side is the cyberpunk Neo-Jowo OS and mus
 - Live sibling projects: Mini Gym, Reverb // Worlds, Weather Report.
 - From the resume (Claude Doc "Ejovwo Obahor — Resume"): Sheridan College, Honours BSc Computer Science (Cloud Computing); email; LinkedIn; work history at IJE, Halton Multicultural Council and William's Fresh Café; coursework projects (The Maple Table on AWS, IoT home camera, ride booking module); AWS Cloud Practitioner exam prep via LinkedIn Learning (Nov 2026).
 - Kept off the site: phone number.
-- Graduation year: 2028 (user confirmed). Public resume: https://claude.ai/artifact/GT6soQaRK9JSX5kVdJHR3K
+- Graduation year: 2028 (user confirmed). Resume: https://jowo66.github.io/resume.html (the old claude.ai artifact link is retired)
 - Absent, and not to be invented: photo, testimonials.
 
 ## Product Principles

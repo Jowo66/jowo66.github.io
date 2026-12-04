@@ -73,8 +73,8 @@ test('garden shows six trees and grows them', async ({ page }) => {
   await page.goto('/garden.html');
   await page.waitForFunction(() => window.gardenReady === true);
   await expect(page.locator('canvas[data-url]')).toHaveCount(6);
-  await expect(page.locator('#seasons button')).toHaveCount(4);
-  for (const name of ['Halloween', 'Thanksgiving', 'New Year', 'Christmas']) {
+  await expect(page.locator('#seasons button')).toHaveCount(5);
+  for (const name of ['Halloween', 'Thanksgiving', 'New Year', 'Rose', 'Christmas']) {
     await page.locator('#seasons button', { hasText: name }).click();
     await expect(page.locator('#seasons button[aria-pressed=true]')).toHaveText(name);
   }
@@ -87,4 +87,25 @@ test('garden shows six trees and grows them', async ({ page }) => {
 test('serious.html redirects to the home page', async ({ page }) => {
   await page.goto('/serious.html');
   await expect(page).toHaveURL(/index\.html/);
+});
+
+test('case studies and resume load and link back', async ({ page }) => {
+  for (const p of ['mini-gym', 'reverb', 'weather-report', 'resume']) {
+    const errs = [];
+    page.on('pageerror', e => errs.push(e.message));
+    await page.goto('/' + p + '.html');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('a[href="index.html"]').first()).toBeVisible();
+    expect(errs).toEqual([]);
+  }
+});
+
+test('garden sound chip is off by default and toggles', async ({ page }) => {
+  await page.goto('/garden.html');
+  const snd = page.locator('#snd');
+  await expect(snd).toHaveText('Sound: off');
+  await snd.click();
+  await expect(snd).toHaveText('Sound: on');
+  await snd.click();
+  await expect(snd).toHaveText('Sound: off');
 });

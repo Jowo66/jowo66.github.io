@@ -50,3 +50,10 @@ Edge padding `clamp(20px, 5vw, 72px)`. Two-column grids at 5/7 and 7/4 collapse 
 ## Imagery
 
 Every image is a capture of the running project, taken headless at build time and stored in `assets/work/`. `assets/og.jpg` is the hero still with the name set beneath it. Nothing is generated or stock.
+
+## Pages added in December 2026
+- Case studies (`mini-gym.html`, `reverb.html`, `weather-report.html`) and `resume.html` share `case.css` (same tokens as the home page). The resume has a print stylesheet; use the Print button.
+- Cross-page transitions use `@view-transition`, scroll progress and section reveals use scroll-driven CSS animations. Both are skipped when motion is reduced or unsupported.
+- The home heading splits into letters on hover-capable devices and scatters from the pointer.
+- The garden Sound chip plays a short synthesised tune per season (`src/jingle.js`). It is off until pressed.
+- The nightclub script lives in `src/nightclub.js` and is cached as `nightclub.js`.

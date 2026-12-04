@@ -1,0 +1,56 @@
+@font-face{font-family:"Bricolage Grotesque";src:url("assets/fonts/bricolage-grotesque.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/barlow-condensed-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ground:#ebe8f1;--ink:#1c1330;--soft:#52486b;--rule:#c9c3d8;--red:#c5301a;--red-ink:#b32a16;--on-red:#fff6f2;--night:#150f24;--text:"Bricolage Grotesque",system-ui,sans-serif;--strip:"Barlow Condensed","Bricolage Grotesque",sans-serif;--out:cubic-bezier(.16,1,.3,1);--edge:clamp(20px,5vw,72px)}
+@media (prefers-color-scheme:dark){:root{--ground:#150f24;--ink:#ebe8f1;--soft:#b3abc9;--rule:#3a3052;--red-ink:#ff7256}}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:var(--on-red)}
+a{color:inherit;text-decoration-color:var(--red-ink);text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{color:var(--red-ink)}
+:focus-visible{outline:3px solid var(--red-ink);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+.bar{display:flex;align-items:center;gap:clamp(14px,3vw,34px);padding:18px var(--edge);font-weight:500;background:var(--night);color:#fff}
+.bar a{color:#fff;text-decoration:none;padding:6px 0}
+.bar a:hover{text-decoration:underline}
+.bar .me{font-weight:700;margin-right:auto}
+.bar .fun{font:600 1rem/1 var(--strip);letter-spacing:.08em;background:var(--red);color:var(--on-red);padding:10px 14px}
+.bar .fun:hover{background:#fff;color:var(--night);text-decoration:none}
+.wrap{padding-inline:var(--edge);max-width:1200px;margin-inline:auto}
+.strip{font:600 .9375rem/1.3 var(--strip);letter-spacing:.07em;text-transform:uppercase;color:var(--soft);border-top:3px solid var(--red);padding-top:10px}
+.strip b{color:var(--ink);font-weight:600}
+.head{padding-top:clamp(36px,6vw,80px)}
+h1{font-weight:800;font-size:clamp(2.8rem,9vw,5.6rem);line-height:.9;letter-spacing:-.035em;margin:12px 0 22px;text-wrap:balance}
+.lead{font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.4;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-block;font:600 1.0625rem/1 var(--strip);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:15px 20px;border:2px solid var(--red);background:var(--red);color:var(--on-red)}
+.btn:hover{background:var(--on-red);color:var(--red)}
+.btn.q{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.q:hover{background:var(--ink);color:var(--ground)}
+.shot{margin-top:clamp(32px,5vw,60px)}
+.shot img{width:100%;background:var(--night)}
+.shot.tall img{max-width:420px}
+section{margin-top:clamp(48px,7vw,96px)}
+h2{font-weight:800;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1;letter-spacing:-.025em;margin-bottom:20px}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,5vw,72px)}
+.two>h2{margin:0}
+.body p+p{margin-top:.9em}
+.body{max-width:62ch}
+.list{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.list li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.list b{display:block;font:600 1rem/1.4 var(--strip);letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}
+.list span{color:var(--soft)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:16px}
+.stack li{font:600 .95rem/1 var(--strip);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--rule);padding:8px 10px}
+.next{margin-top:clamp(56px,8vw,110px);background:var(--red);color:var(--on-red);padding:clamp(36px,6vw,72px) 0}
+.next a{color:var(--on-red);text-decoration-color:var(--on-red)}
+.next h2{margin-bottom:12px}
+.next .row{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:600;font-size:1.15rem}
+footer{background:var(--night);color:#cfc8e2;padding:24px 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer span{margin-right:auto}
+footer a:hover{color:#fff}
+@media (max-width:760px){.two{grid-template-columns:1fr}.bar nav{display:none}}

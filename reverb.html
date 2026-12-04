@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverb // Worlds | Ejovwo Obahor</title>
+<meta name="description" content="A music player with sixteen visual worlds and a hologram that moves with the music. Every visual is drawn in code.">
+<link rel="canonical" href="https://jowo66.github.io/reverb.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#150f24">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reverb // Worlds | Ejovwo Obahor">
+<meta property="og:description" content="A music player with sixteen visual worlds and a hologram that moves with the music. Every visual is drawn in code.">
+<meta property="og:url" content="https://jowo66.github.io/reverb.html">
+<meta property="og:image" content="https://jowo66.github.io/assets/og.jpg">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css?v=20261204a">
+</head>
+<body>
+<header class="bar"><a class="me" href="index.html">Ejovwo Obahor</a><nav><a href="index.html#work">Work</a></nav><a class="fun" href="garden.html">GARDEN</a></header>
+<main class="wrap">
+  <div class="head">
+    <p class="strip"><b>Case study</b> &middot; A music player with sixteen visual worlds</p>
+    <h1>Reverb // Worlds</h1>
+    <p class="lead">A music player with sixteen visual worlds and a hologram that moves with the music. Every visual is drawn in code.</p>
+    <div class="acts"><a class="btn" href="https://jowo66.github.io/reverb-worlds/">Open Reverb</a><a class="btn q" href="https://github.com/Jowo66/reverb-worlds">Source on GitHub</a></div>
+  </div>
+  <figure class="shot"><img src="assets/work/reverb.webp" width="1200" height="750" alt="A music player with a glowing wireframe helix at its centre, a track queue on the right and a row of world thumbnails below."></figure>
+  <section class="two"><h2>What it does</h2><ul class="list"><li><b>Sixteen worlds</b><span>Each one has its own art direction, materials, shapes, transition and reactions. Switching worlds never interrupts playback, the seek position or the queue.</span></li><li><b>A hologram you can grab</b><span>169 shapes, at least eight in every world. Drag to rotate with momentum, or morph by hand, on a timer or every 16 detected beats.</span></li><li><b>Music</b><span>Five original tracks are synthesised in your browser, so the hologram has real audio to react to. You can also drop in your own files. They are analysed locally and never uploaded.</span></li><li><b>Honest labels</b><span>A chip always says what drives the hologram: the page’s own audio, your microphone, or plain ambient animation. Spotify cannot be analysed, so tap tempo is offered and labelled as such.</span></li><li><b>Sharing</b><span>A share link carries the world, shape, view and settings. Opening one sets everything up and offers Play; it never autoplays.</span></li></ul></section>
+  <section class="two"><h2>How it is built</h2><div class="body"><ul class="list"><li><span>Plain HTML, CSS and ES modules with Canvas 2D. There is no framework, no build step and no image or audio files.</span></li><li><span>Worlds are data-driven. The larger ones, Deep Field and Midnight Drive, load their own code only when first opened, which keeps the start fast.</span></li><li><span>There are 15 transition styles, from scan-wipes to pixel-sorts.</span></li><li><span>Tests check that switching worlds never interrupts playback and that every world’s colours meet WCAG AA contrast.</span></li><li><span>It follows the system’s reduced-motion setting by default and works by keyboard with visible focus.</span></li></ul><ul class="stack"><li>JavaScript</li><li>ES modules</li><li>Canvas 2D</li><li>Web Audio</li><li>Playwright</li></ul></div></section>
+</main>
+<div class="next"><div class="wrap"><h2>Next project</h2><p class="row"><a href="weather-report.html">Weather Report</a><a href="index.html#work">All work</a><a href="resume.html">Resume</a></p></div></div>
+<footer><div class="wrap"><span>&copy; <span id="yr">2026</span> Ejovwo Obahor</span><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="neo.html">Neo-Jowo OS</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>
