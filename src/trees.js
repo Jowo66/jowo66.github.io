@@ -57,12 +57,12 @@ var SEAS = {
     neon: P('#2a7a5a', '#7bffbf', '#0f3326', '#d4146a', ['#ff4fd8', '#4ff0ff', '#fff04f'], '#fff04f', '#3aa88a', ['#d4146a', '#ff7a3a', '#fff04f', '#4ff0ff'])
   } },
   rose: { label: 'Rose', noun: 'rose', min: 2000, pal: {
-    evergreen: P('#7a0f1f', '#ff5a6e', '#3a0610', '#8a0f22', ['#ffd166', '#fff1c2', '#ff9db0'], '#ffd166', '#3f8a4a'),
-    frost: P('#7d8aa0', '#f7f9ff', '#232a3d', '#3b4a73', ['#bfe3ff', '#ffd166', '#ffffff'], '#bfe3ff', '#4a8a6a'),
-    rose: P('#a8476b', '#ffc8da', '#5a1830', '#b2244f', ['#fff0f4', '#ffd166', '#ff8fb1'], '#ffe1a8', '#3f8a4a'),
-    midnight: P('#243a9a', '#8fa8ff', '#141d4a', '#3b4fbf', ['#ffd166', '#e3e8ff', '#ff7a90'], '#ffd166', '#3f7a5a'),
-    ember: P('#a5601a', '#ffd27a', '#4a2606', '#b2600e', ['#fff1c2', '#ffe066', '#ff6b35'], '#fff1c2', '#4a7a2a'),
-    neon: P('#a8127a', '#ff7ae8', '#3a0c2a', '#b0127a', ['#4ff0ff', '#fff04f', '#ffffff'], '#4ff0ff', '#2aa86a')
+    evergreen: P('#7a0f1f', '#ff5a6e', '#3a0610', '#1d6b3a', ['#7fe08f', '#fff1c2', '#ff9db0'], '#ffd166', '#3f8a4a'),
+    frost: P('#7d8aa0', '#f7f9ff', '#232a3d', '#2f6f55', ['#9fe8c4', '#ffd166', '#ffffff'], '#bfe3ff', '#4a8a6a'),
+    rose: P('#a8476b', '#ffc8da', '#5a1830', '#2a6b3c', ['#8fe0a0', '#ffd166', '#ff8fb1'], '#ffe1a8', '#3f8a4a'),
+    midnight: P('#243a9a', '#8fa8ff', '#141d4a', '#1f6a50', ['#8fe0b8', '#e3e8ff', '#ff7a90'], '#ffd166', '#3f7a5a'),
+    ember: P('#a5601a', '#ffd27a', '#4a2606', '#3a6a22', ['#a6e07a', '#ffe066', '#ff6b35'], '#fff1c2', '#4a7a2a'),
+    neon: P('#a8127a', '#ff7ae8', '#3a0c2a', '#12804f', ['#5bff9a', '#fff04f', '#ffffff'], '#4ff0ff', '#2aa86a')
   } },
   newyear: { label: 'New Year', noun: 'fireworks', min: 1700, pal: {
     evergreen: P('#13a86a', '#a2ffd6', '#123d24', '#9e2a22', ['#ffffff', '#ffd166', '#5bff8a'], '#fff3b0', '#ffd166', ['#5bff8a', '#ffd166', '#ffffff']),
