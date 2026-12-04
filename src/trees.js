@@ -162,7 +162,7 @@ function genTurkey(pal, total, K) {
 
 function genRose(pal, total, K) {
   var pts = [], i, cy = 0.36, GA = 2.39996;
-  var nPetal = Math.round(total * 0.5), nGlass = Math.round(total * 0.12), nStem = Math.round(total * 0.08), nLeaf = Math.round(total * 0.14), nBase = Math.round(total * 0.1);
+  var nPetal = Math.round(total * 0.5), nGlass = Math.round(total * 0.2), nStem = Math.round(total * 0.08), nLeaf = Math.round(total * 0.14), nBase = Math.round(total * 0.1);
   function stemX(t) { return 0.045 * Math.sin(t * 2.6) - 0.02 * t; }
   for (i = 0; i < nPetal; i++) {
     var u = (i + 0.5) / nPetal, ang = i * GA, inner = i % 3 === 0 ? 0.7 : 1;
@@ -181,12 +181,12 @@ function genRose(pal, total, K) {
   }
   for (i = 0; i < nGlass; i++) {
     var u = Math.pow(Math.random(), 0.8), ag = Math.random() * 6.283, Rg = 0.27 * Math.sqrt(1 - Math.pow(u, 3)), qg = polar(ag, Rg);
-    pts.push({ kind: 'dome', x: qg.x, z: qg.z, y: 0.88 - 0.8 * u, ch: Math.random() < 0.75 ? '.' : ':', col: pal.hi, dim: 0.45, shade: 1 });
+    pts.push({ kind: 'dome', x: qg.x, z: qg.z, y: 0.88 - 0.8 * u, ch: Math.random() < 0.6 ? '.' : ':', col: pal.hi, dim: 0.85, shade: 1 });
   }
   for (i = 0; i < nBase; i++) { var qb = polar(Math.random() * 6.283, 0.3 * Math.sqrt(Math.random())); pts.push({ kind: 'base', x: qb.x, z: qb.z, y: 0.88 + 0.04 * Math.random(), ch: '=', col: hexMix(pal.lo, '#3a2a2a', 0.5), shade: 1 }); }
   while (pts.length < total) { var fp = polar(Math.random() * 6.283, 0.06 + 0.17 * Math.random()); pts.push({ kind: 'petal', x: fp.x, z: fp.z, y: 0.875, ch: '%', col: Math.random() < 0.5 ? pal.hi : pal.lo, shade: 1, acc: false, flick: false }); }
   var sp = [];
-  for (i = 0; i < K; i++) { var a3 = Math.random() * 6.283, r3 = 0.11 + 0.05 * Math.sqrt(Math.random()); sp.push({ kind: 'glow', fixed: true, x: Math.cos(a3) * r3, z: -0.05, y: cy - 0.01 + Math.sin(a3) * r3 * 0.8, ch: '*', col: pal.star, late: true }); }
+  for (i = 0; i < K; i++) { var a3 = Math.random() * 6.283, r3 = 0.06 * Math.sqrt(Math.random()); sp.push({ kind: 'core', x: Math.cos(a3) * r3 + stemX(0), z: Math.sin(a3) * r3, y: cy - 0.075 + 0.03 * Math.random(), ch: '*', col: pal.hi, late: true }); }
   return { pts: pts, special: sp };
 }
 function genFireworks(pal, total, K) {
