@@ -165,9 +165,10 @@ function genRose(pal, total, K) {
   var nPetal = Math.round(total * 0.5), nGlass = Math.round(total * 0.12), nStem = Math.round(total * 0.08), nLeaf = Math.round(total * 0.14), nBase = Math.round(total * 0.1);
   function stemX(t) { return 0.045 * Math.sin(t * 2.6) - 0.02 * t; }
   for (i = 0; i < nPetal; i++) {
-    var t = (i + 0.5) / nPetal, ang = i * GA, lobe = 1 + 0.2 * Math.sin(ang * 5 + t * 8) * t, rr = (0.012 + 0.1 * Math.sqrt(t)) * lobe, q = polar(ang, rr);
-    var y = cy - 0.075 * Math.pow(1 - t, 0.9) + 0.06 * t + 0.012 * Math.sin(ang * 5 + t * 6) - (t > 0.82 ? 0.04 * (t - 0.82) / 0.18 * (0.5 + 0.5 * Math.sin(ang * 4)) : 0);
-    pts.push({ kind: 'petal', x: q.x + stemX(0), z: q.z, y: y, shade: 0.28 + 0.62 * t + 0.1 * Math.sin(ang * 3), ch: null, acc: t > 0.35 });
+    var u = (i + 0.5) / nPetal, ang = i * GA, inner = i % 3 === 0 ? 0.7 : 1;
+    var lobe = 1 + 0.16 * Math.sin(ang * 5 + u * 9), lip = u > 0.62 ? 1 + 0.3 * Math.pow((u - 0.62) / 0.38, 1.4) * (0.5 + 0.5 * Math.sin(ang * 4)) : 1;
+    var rr = (0.012 + 0.1 * Math.sin(Math.PI * Math.min(1, Math.pow(u, 0.8) * 0.97))) * lobe * lip * inner, q = polar(ang, rr);
+    pts.push({ kind: 'petal', x: q.x + stemX(0), z: q.z, y: cy + 0.07 - 0.15 * u, shade: 0.3 + 0.6 * (0.5 + 0.5 * Math.sin(ang * 3 + u * 10)) * inner + 0.1 * u, ch: null, acc: u > 0.3 });
   }
   for (i = 0; i < nStem; i++) {
     var ts = (i + Math.random()) / nStem;
