@@ -56,6 +56,14 @@ var SEAS = {
     ember: P('#8a3a12', '#ffb06b', '#401a06', '#a8200f', ['#fff1c2', '#ffe066', '#7bd957'], '#ffe066', '#c9772b', ['#a8200f', '#e8541a', '#ffb06b', '#ffe066']),
     neon: P('#2a7a5a', '#7bffbf', '#0f3326', '#d4146a', ['#ff4fd8', '#4ff0ff', '#fff04f'], '#fff04f', '#3aa88a', ['#d4146a', '#ff7a3a', '#fff04f', '#4ff0ff'])
   } },
+  rose: { label: 'Rose', noun: 'rose', min: 2000, pal: {
+    evergreen: P('#7a0f1f', '#ff5a6e', '#3a0610', '#8a0f22', ['#ffd166', '#fff1c2', '#ff9db0'], '#ffd166', '#3f8a4a'),
+    frost: P('#7d8aa0', '#f7f9ff', '#232a3d', '#3b4a73', ['#bfe3ff', '#ffd166', '#ffffff'], '#bfe3ff', '#4a8a6a'),
+    rose: P('#a8476b', '#ffc8da', '#5a1830', '#b2244f', ['#fff0f4', '#ffd166', '#ff8fb1'], '#ffe1a8', '#3f8a4a'),
+    midnight: P('#243a9a', '#8fa8ff', '#141d4a', '#3b4fbf', ['#ffd166', '#e3e8ff', '#ff7a90'], '#ffd166', '#3f7a5a'),
+    ember: P('#a5601a', '#ffd27a', '#4a2606', '#b2600e', ['#fff1c2', '#ffe066', '#ff6b35'], '#fff1c2', '#4a7a2a'),
+    neon: P('#a8127a', '#ff7ae8', '#3a0c2a', '#b0127a', ['#4ff0ff', '#fff04f', '#ffffff'], '#4ff0ff', '#2aa86a')
+  } },
   newyear: { label: 'New Year', noun: 'fireworks', min: 1700, pal: {
     evergreen: P('#13a86a', '#a2ffd6', '#123d24', '#9e2a22', ['#ffffff', '#ffd166', '#5bff8a'], '#fff3b0', '#ffd166', ['#5bff8a', '#ffd166', '#ffffff']),
     frost: P('#5f84ab', '#eef6ff', '#1f3550', '#2d5f9a', ['#ffffff', '#bfe3ff', '#b9a8ff'], '#ffffff', '#bfe3ff', ['#8fd0ff', '#ffffff', '#b9a8ff']),
@@ -68,8 +76,9 @@ var SEAS = {
 SEAS.christmas.names = ['Evergreen', 'Frost', 'Rose', 'Midnight', 'Ember', 'Neon'];
 SEAS.halloween.names = ['Classic', 'Ghost', 'Purple', 'Midnight', 'Ember', 'Toxic'];
 SEAS.thanksgiving.names = ['Harvest', 'Heritage', 'Rose', 'Midnight', 'Ember', 'Neon'];
+SEAS.rose.names = ['Crimson', 'Moonlight', 'Blush', 'Sapphire', 'Gold', 'Neon'];
 SEAS.newyear.names = ['Emerald', 'Silver', 'Rose', 'Sapphire', 'Ember', 'Neon'];
-var ORDER = ['christmas', 'halloween', 'thanksgiving', 'newyear'];
+var ORDER = ['christmas', 'halloween', 'thanksgiving', 'newyear', 'rose'];
 
 /* ---------- shapes. Every point has x, z (around the vertical axis), y (0 top, 1 bottom) in units of the picture height ---------- */
 function polar(a, r) { return { x: Math.cos(a) * r, z: Math.sin(a) * r }; }
@@ -151,6 +160,30 @@ function genTurkey(pal, total, K) {
   return { pts: pts, special: sp };
 }
 
+function genRose(pal, total, K) {
+  var pts = [], i;
+  var nPetal = Math.round(total * 0.55), nDome = Math.round(total * 0.2), nStem = Math.round(total * 0.07), nLeaf = Math.round(total * 0.08), nBase = Math.round(total * 0.08);
+  for (i = 0; i < nPetal; i++) {
+    var k = Math.min(5, Math.floor(Math.pow(Math.random(), 0.85) * 6)), nk = 3 + k, Rk = 0.034 + 0.02 * k, jj = (Math.random() * nk) | 0;
+    var a = jj * 6.283 / nk + k * 0.7 + rnd(-1, 1) * (3.14 / nk) * 0.92, v = Math.random(), rr = Rk * (0.7 + 0.32 * v) + (v > 0.82 ? 0.014 * k * (v - 0.82) / 0.18 : 0), q = polar(a, rr);
+    pts.push({ kind: 'petal', x: q.x, z: q.z, y: 0.63 - (0.17 - 0.017 * k) * v, shade: 0.4 + 0.1 * k + 0.2 * v, ch: null, acc: k > 1 });
+  }
+  for (i = 0; i < nDome; i++) {
+    var u = Math.random() * 0.995, ss = Math.sqrt(1 - u * u), aa = Math.random() * 6.283, R = 0.42, qd = polar(aa, R * ss);
+    pts.push({ kind: 'dome', x: qd.x, z: qd.z, y: 0.8 - R * u, ch: Math.random() < 0.7 ? '.' : ':', col: pal.hi, dim: 0.6, shade: 1 });
+  }
+  for (i = 0; i < nStem; i++) { var ts = Math.random(); pts.push({ kind: 'stem', x: 0.012 * Math.sin(ts * 4) + rnd(-0.008, 0.008), z: rnd(-0.008, 0.008), y: 0.62 + 0.18 * ts, ch: Math.random() < 0.12 ? '^' : '|', col: pal.trunk, shade: 1 }); }
+  for (i = 0; i < nLeaf; i++) {
+    var side = Math.random() < 0.5 ? -1 : 1, lt = Math.random(), lw = Math.sin(lt * Math.PI) * 0.03 * rnd(-1, 1);
+    pts.push({ kind: 'leaf', x: side * (0.012 + 0.09 * lt), z: lw, y: 0.7 - 0.045 * lt + Math.abs(lw) * 0.4 + 0.012, ch: '%', col: hexMix(pal.trunk, '#bfffc8', 0.2), shade: 1 });
+  }
+  for (i = 0; i < nBase; i++) { var qb = polar(Math.random() * 6.283, 0.42 * Math.sqrt(Math.random())); pts.push({ kind: 'base', x: qb.x, z: qb.z, y: 0.8 + 0.05 * Math.random(), ch: '=', col: hexMix(pal.lo, '#3a2a2a', 0.5), shade: 1 }); }
+  while (pts.length < total) { var fp = Math.random(); pts.push({ kind: 'petal', x: 0.1 + 0.05 * fp + rnd(-0.01, 0.01), z: rnd(-0.01, 0.01) - 0.05, y: 0.62 + 0.17 * fp, ch: '%', col: pal.hi, shade: 1, acc: false, flick: false }); }
+  var sp = [];
+  for (i = 0; i < K; i++) { var a3 = Math.random() * 6.283, r3 = 0.01 + 0.055 * Math.sqrt(Math.random()); sp.push({ kind: 'glow', fixed: true, x: Math.cos(a3) * r3, z: -0.05, y: 0.41 + Math.sin(a3) * r3 * 0.8, ch: '*', col: pal.star, late: true }); }
+  return { pts: pts, special: sp };
+}
+
 function genFireworks(pal, total, K) {
   var pts = [], i, fan = pal.fan;
   var bursts = [{ x: 0, y: 0.34, z: 0, R: 0.3, rays: 30, w: 0.55 }, { x: -0.3, y: 0.58, z: 0.06, R: 0.13, rays: 12, w: 0.14 }, { x: 0.3, y: 0.52, z: -0.06, R: 0.14, rays: 12, w: 0.14 }, { x: 0, y: 0.7, z: 0.3, R: 0.12, rays: 10, w: 0.1 }];
@@ -168,7 +201,7 @@ function genFireworks(pal, total, K) {
   for (i = 0; i < K; i++) { var a3 = Math.random() * 6.283, r3 = 0.05 * Math.sqrt(Math.random()); sp.push({ kind: 'core', fixed: true, x: Math.cos(a3) * r3, z: -0.05, y: 0.34 + Math.sin(a3) * r3, ch: '*', col: pal.star, late: true }); }
   return { pts: pts, special: sp };
 }
-var GEN = { christmas: genTree, halloween: genPumpkin, thanksgiving: genTurkey, newyear: genFireworks };
+var GEN = { rose: genRose, christmas: genTree, halloween: genPumpkin, thanksgiving: genTurkey, newyear: genFireworks };
 
 /* ---------- falling particles ---------- */
 var MAPLE = (function () { var o = [], R = [1.15, 1, 0.8, 0.8, 1]; for (var k = 0; k < 5; k++) { var a = (-90 + 72 * k) * Math.PI / 180, b = a + Math.PI / 5; o.push([Math.cos(a) * R[k], Math.sin(a) * R[k]], [Math.cos(b) * 0.42, Math.sin(b) * 0.42]); } return o; })();
@@ -190,15 +223,16 @@ function drawGhost(c, s) {
   c.beginPath(); c.ellipse(0, s * 0.35, s * 0.12, s * 0.17, 0, 0, 6.283); c.fill();
 }
 
-function Fx(season) {
+function Fx(season, cols) {
   var P = [], bursts = [], timer = 0, W = 1, H = 1, u = 1, t = 0, i;
   function fresh(p, init) {
     p.x = Math.random() * W; p.y = init ? Math.random() * H : -rnd(8, 40) * u; p.ph = Math.random() * 6.283; p.rot = Math.random() * 6.283; p.vr = rnd(-2, 2);
     if (season === 'christmas') { p.vy = rnd(18, 42) * u; p.s = rnd(7, 14) * u; p.ch = pick(['*', '.', '+', '*']); p.a = rnd(0.5, 0.95); p.sw = rnd(8, 20) * u; }
     else if (season === 'thanksgiving') { p.vy = rnd(24, 52) * u; p.s = rnd(7, 12) * u; p.col = pick(LEAF); p.sw = rnd(18, 40) * u; }
+    else if (season === 'rose') { p.vy = rnd(14, 30) * u; p.s = rnd(5, 9) * u; p.col = pick(cols); p.sw = rnd(14, 30) * u; p.a = rnd(0.7, 1); }
     else if (season === 'halloween') { p.bat = Math.random() < 0.55; p.vy = (p.bat ? rnd(22, 38) : rnd(10, 22)) * u; p.s = (p.bat ? rnd(6, 9) : rnd(9, 13)) * u; p.sw = (p.bat ? rnd(26, 46) : rnd(10, 22)) * u; p.a = rnd(0.6, 0.85); }
   }
-  var count = { christmas: 38, thanksgiving: 16, halloween: 9 }[season] || 0;
+  var count = { christmas: 38, thanksgiving: 16, halloween: 9, rose: 14 }[season] || 0;
   for (i = 0; i < count; i++) P.push({});
   var ready = false;
   function burst() {
@@ -233,6 +267,11 @@ function Fx(season) {
           c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.s, p.s * (0.55 + 0.45 * Math.abs(Math.sin(t * 1.4 + p.ph))));
           c.fillStyle = p.col; c.beginPath(); MAPLE.forEach(function (q, k) { c[k ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.closePath(); c.fill();
           c.strokeStyle = p.col; c.lineWidth = 0.16; c.beginPath(); c.moveTo(0, 0.4); c.lineTo(0, 1.4); c.stroke(); c.restore();
+        });
+      } else if (season === 'rose') {
+        P.forEach(function (p) {
+          c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = alpha * p.a; c.scale(1, 0.4 + 0.6 * Math.abs(Math.sin(t * 1.6 + p.ph)));
+          c.fillStyle = p.col; c.beginPath(); c.moveTo(0, -p.s * 1.3); c.quadraticCurveTo(p.s * 1.2, -p.s * 0.2, 0, p.s * 1.3); c.quadraticCurveTo(-p.s * 1.2, -p.s * 0.2, 0, -p.s * 1.3); c.fill(); c.restore();
         });
       } else if (season === 'halloween') {
         P.forEach(function (p) {
@@ -373,7 +412,7 @@ function Tree(cv, season) {
           var b = Math.min(0.999, 0.12 + 0.88 * front * (pt.shade || 1)); ch = RAMP.charAt((b * RAMP.length) | 0); col = mix(pal.lo, pal.hi, b);
           if (tp.s !== 1) fnt = Math.round(L.font * tp.s) + 'px ' + FONT;
         }
-        ctx.globalAlpha = glA; ctx.fillStyle = col; ctx.font = fnt; ctx.fillText(ch, x, y);
+        ctx.globalAlpha = glA * (pt.dim || 1); ctx.fillStyle = col; ctx.font = fnt; ctx.fillText(ch, x, y);
       }
       ctx.globalAlpha = 1;
     }
@@ -384,7 +423,7 @@ function Tree(cv, season) {
     cv.setAttribute('aria-pressed', target > 0.5 ? 'true' : 'false');
   }
   self.setSeason = function (name) {
-    season = SEAS[name] ? name : 'christmas'; S = SEAS[season]; rot = season === 'christmas' ? Math.random() * 6.28 : 0; pal = S.pal[palName] || S.pal.evergreen; fx = Fx(season);
+    season = SEAS[name] ? name : 'christmas'; S = SEAS[season]; rot = season === 'christmas' ? Math.random() * 6.28 : 0; pal = S.pal[palName] || S.pal.evergreen; fx = Fx(season, [pal.hi, pal.lo, pal.bau[0]]);
     if (W) fx.size(W, H);
     build(); aria();
   };
