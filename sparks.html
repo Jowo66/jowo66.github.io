@@ -84,10 +84,18 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function seg(x1,y1,x2,y2,w,c){g2.strokeStyle=c;g2.lineWidth=w;g2.lineCap='round';g2.lineJoin='round';g2.beginPath();g2.moveTo(x1,y1);g2.lineTo(x2,y2);g2.stroke()}
   function kf(a,p){p=((p%1)+1)%1;for(var i=0;i<a.length-1;i++){if(p>=a[i][0]&&p<=a[i+1][0]){var t=(p-a[i][0])/(a[i+1][0]-a[i][0]);t=t*t*(3-2*t);return a[i][1]+(a[i+1][1]-a[i][1])*t}}return a[a.length-1][1]}
   /* leg keyframes [phase, hip, knee] read from a 3D horse gallop reference: stance, push-off, fold, reach, land. Cycle 0.56s */
-  var CY=.56,HKH=[[0,-5,90],[.14,-30,60],[.29,-38,25],[.43,-28,0],[.57,15,5],[.71,50,20],[.86,40,80],[1,-5,90]],
-      HKF=[[0,10,0],[.14,35,30],[.29,15,100],[.43,-30,80],[.57,-50,30],[.71,-55,5],[.86,-15,0],[1,10,0]],
-      BOB=[[0,0],[.25,-3],[.6,2],[1,0]];
-  function kf2(a,p){p=((p%1)+1)%1;for(var i=0;i<a.length-1;i++){if(p>=a[i][0]&&p<=a[i+1][0]){var t=(p-a[i][0])/(a[i+1][0]-a[i][0]);t=t*t*(3-2*t);return[a[i][1]+(a[i+1][1]-a[i][1])*t,a[i][2]+(a[i+1][2]-a[i][2])*t]}}return[a[0][1],a[0][2]]}
+  /* leg keyframes [phase, hip, knee] traced from a 23-frame pixel-art gallop reference: gather, hind landing, push, full stretch, fore landing, sweep back, fold */
+  var CY=.6,
+      HKH=[[0,-30,70],[.13,-10,20],[.22,0,10],[.30,25,10],[.43,55,5],[.57,65,15],[.65,55,40],[.80,20,90],[.90,-15,85]],
+      HKF=[[0,-30,100],[.13,-35,95],[.22,-45,70],[.30,-55,30],[.43,-60,0],[.57,-15,0],[.65,10,5],[.80,45,30],[.90,20,85]],
+      BOB=[[0,-3],[.22,-1],[.43,2],[.57,2],[.8,-1]],
+      PITCH=[[0,-3],[.25,0],[.5,4],[.7,1],[.88,-3]];
+  function cyc(a,p,nc){p=((p%1)+1)%1;var n=a.length,i=0,c,r=[];while(i<n-1&&a[i+1][0]<=p)i++;
+    function T(j){return a[((j%n)+n)%n][0]+Math.floor(j/n)}function V(j,c){return a[((j%n)+n)%n][c]}
+    var t0=T(i-1),t1=T(i),t2=T(i+1),t3=T(i+2),u=(p-t1)/(t2-t1),d=t2-t1,u2=u*u,u3=u2*u;
+    for(c=1;c<=nc;c++){var m1=(V(i+1,c)-V(i-1,c))/(t2-t0)*d,m2=(V(i+2,c)-V(i,c))/(t3-t1)*d;
+      r.push((2*u3-3*u2+1)*V(i,c)+(u3-2*u2+u)*m1+(-2*u3+3*u2)*V(i+1,c)+(u3-u2)*m2)}return r}
+  function kf2(a,p){return cyc(a,p,2)}
   function leg(hx,hy,front,off,t,col){
     var k=kf2(front?HKF:HKH,t/CY+off),hp=k[0],kn=k[1];
     g2.save();g2.translate(hx,hy);g2.rotate(hp*Math.PI/180);
@@ -99,10 +107,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function sprite(t,lasso){
     sg.setTransform(1,0,0,1,0,0);sg.clearRect(0,0,SW,SH);
     sg.setTransform(SS,0,0,SS,OX,OY);
-    var ph=((t%CY)+CY)%CY/CY,bob=kf(BOB,ph),tl=Math.sin(t*2*Math.PI/.3)*7*Math.PI/180,fl=Math.sin(t*2*Math.PI/.3);
-    g2.translate(0,bob);
+    var ph=((t%CY)+CY)%CY/CY,bob=cyc(BOB,ph,1)[0],pit=cyc(PITCH,ph,1)[0]*Math.PI/180,tl=Math.sin(t*2*Math.PI/.3)*7*Math.PI/180,fl=Math.sin(t*2*Math.PI/.3);
+    g2.translate(0,bob);g2.translate(84,50);g2.rotate(pit);g2.translate(-84,-50);
     g2.save();g2.translate(50,46);g2.rotate(tl);g2.translate(-50,-46);g2.fillStyle=COL.far;g2.fill(PATHS.tail);g2.restore();
-    leg(56,57,false,-.14,t,COL.far);leg(118,56,true,.12,t,COL.far);
+    leg(56,57,false,-.05,t,COL.far);leg(118,56,true,.07,t,COL.far);
     g2.fillStyle=COL.horse;g2.fill(PATHS.body);g2.fill(PATHS.neck);g2.fill(PATHS.head);g2.fill(PATHS.ear);g2.fill(PATHS.mane);
     leg(56,57,false,0,t,COL.horse);leg(118,56,true,0,t,COL.horse);
     /* rider: seated, leaning into the gallop */
@@ -154,13 +162,13 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   px.draw=function(){
     if(!W)return;
     var ex=B.dataset.detail==='extras',dusk=B.dataset.scene==='dusk',S=dusk?SCN.dusk:SCN.site,steppy=B.dataset.motion==='steppy';
-    var ts=steppy?Math.floor(T*10)/10:T,tp=steppy?Math.floor(T/(CY/8))*(CY/8):T,w=dusk?wash():0;
+    var ts=steppy?Math.floor(T*10)/10:T,tp=steppy?Math.floor(T/(CY/12))*(CY/12):T,w=dusk?wash():0;
     scene(S,w,ts,ts);
     var ink=C(S.ink);
     if(ex){for(var k=0;k<4;k++){var bx=Math.round(W+10-((ts*13+k*(W/4+12))%(W+40)));bird(bx,Math.round(gy*.2+k*6+((k*7)&5)),Math.floor(ts*5+k)&1,ink)}
       var wx=Math.round(W+12-((ts*70)%(W+40)));weed(wx,gy+Math.round((H-gy)*.5)-Math.round(Math.abs(Math.sin(ts*6))*7),-ts*9,dusk?'#5a2a22':'#7a5a30')}
     sprite(tp,ex&&dusk);
-    var dx=Math.round(W/2-29),dy=gy+3-Math.round(OY+112*SS);
+    var dx=Math.round(W/2-29),dy=gy+3-Math.round(OY+119*SS);
     g.drawImage(sc,dx,dy);
     if(ex){var dc=C(S.dust);for(var j=0;j<7;j++){var u=((ts*1.25+j/7)%1),hx=dx+(j%2?38:20)-Math.round(u*22),hy=gy+2-Math.round(u*6),sz=1+Math.floor(u*3);if(u>.55&&((j+Math.floor(u*10))&1))continue;rect(hx,hy-sz,sz,sz,dc)}}
   };
