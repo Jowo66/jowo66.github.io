@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparks | Ejovwo Obahor</title>
+<meta name="description" content="Sparks: small one-off ideas by Ejovwo Obahor. It came to me in a dream.">
+<link rel="canonical" href="https://jowo66.github.io/sparks.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#150f24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sparks | Ejovwo Obahor">
+<meta property="og:description" content="Small one-off ideas. It came to me in a dream.">
+<meta property="og:url" content="https://jowo66.github.io/sparks.html">
+<meta property="og:image" content="https://jowo66.github.io/assets/og.jpg">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="case.css?v=20261204a">
+<style>
+.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:22px}
+.hero h1{margin-bottom:10px}
+.banner{position:relative;width:100%;aspect-ratio:4/1;min-height:230px;max-height:420px;overflow:hidden;background:var(--sky1);--sky1:#e6e0f0;--sky2:#ebe8f1;--sun:#c5301a;--slit:#e6e0f0;--far:#d2cae3;--mid:#b6abd0;--ground:#2a1f45;--tick:#5b4c86;--ink:#120b22;--star:0;--wash:0}
+.banner[data-scene="dusk"]{--sky1:#f7a94f;--sky2:#d9552a;--sun:#ffd27a;--slit:#e9742f;--far:#5a1d33;--mid:#35101f;--ground:#1d0912;--tick:#4a1b2c;--ink:#07030a}
+.banner svg.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky{fill:url(#skyA)}
+.wash{fill:url(#skyB);opacity:var(--wash)}
+.banner[data-scene="site"] .wash,.banner[data-scene="site"] .night{display:none}
+.sun{fill:var(--sun)}.slit{fill:var(--slit)}
+.far{fill:var(--far)}.mid{fill:var(--mid)}.ground{fill:var(--ground)}
+.tick{stroke:var(--tick);stroke-width:5;fill:none;stroke-dasharray:70 130}
+.sil{fill:var(--ink);stroke:var(--ink)}
+.nostroke{stroke:none}
+.rein{stroke:var(--ink);fill:none;stroke-width:1.4}
+.limb{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.night{opacity:0}
+.stars circle{fill:#fff4d6}
+.moon{fill:#fff4d6}
+.extra{display:none}
+.banner[data-detail="extras"] .extra{display:inline}
+.lasso{display:none}
+.banner[data-scene="dusk"][data-detail="extras"] .lasso{display:inline}
+.banner[data-scene="dusk"][data-detail="extras"] .arm-rein{display:none}
+.banner:not([data-scene="dusk"]) .arm-lasso,.banner[data-detail="flat"] .arm-lasso{display:none}
+/* motion */
+.banner svg *{animation-play-state:running}
+.banner.paused svg *{animation-play-state:paused!important}
+@keyframes drift{to{transform:translateX(-1200px)}}
+@keyframes tick{to{stroke-dashoffset:-200}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-1.2deg)}60%{transform:translateY(2px) rotate(1deg)}}
+@keyframes tail{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}
+@keyframes flap{from{transform:skewY(-5deg) scaleY(1)}to{transform:skewY(6deg) scaleY(.82)}}
+@keyframes hip{0%{transform:rotate(-46deg)}52%{transform:rotate(32deg)}100%{transform:rotate(-46deg)}}
+@keyframes knee{0%{transform:rotate(4deg)}45%{transform:rotate(0deg)}60%{transform:rotate(26deg)}80%{transform:rotate(92deg)}100%{transform:rotate(4deg)}}
+@keyframes wash{from{--wash:0;opacity:0}to{opacity:1}}
+@keyframes night{from{opacity:0}60%{opacity:.1}to{opacity:1}}
+@keyframes dust{0%{transform:translate(0,0) scale(.4);opacity:.55}100%{transform:translate(-150px,-14px) scale(1.6);opacity:0}}
+@keyframes birds{from{transform:translateX(1350px)}to{transform:translateX(-250px)}}
+@keyframes wing{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+@keyframes weed{from{transform:translateX(1350px) rotate(0)}to{transform:translateX(-150px) rotate(-900deg)}}
+@keyframes weedhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes spin{from{transform:scaleX(1)}50%{transform:scaleX(-1)}to{transform:scaleX(1)}}
+@keyframes loop{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.far-g{animation:drift 60s linear infinite}.mid-g{animation:drift 26s linear infinite}
+.tick.a{animation:tick .35s linear infinite}.tick.b{animation:tick .35s linear infinite;animation-duration:.23s}
+.wash{animation:wash 14s ease-in-out infinite alternate}
+.night{animation:night 14s ease-in-out infinite alternate}
+.bob{animation:bob .6s ease-in-out infinite;transform-origin:100px 60px}
+.tailg{transform-origin:50px 46px;animation:tail .3s ease-in-out infinite alternate}
+.coat{transform-origin:86px 36px;animation:flap .3s ease-in-out infinite alternate}
+.hip{animation:hip .6s ease-in-out infinite;transform-origin:0 0}
+.knee{animation:knee .6s ease-in-out infinite;transform-origin:0 0}
+.l1 .hip,.l1 .knee{animation-delay:-.36s}.l2 .hip,.l2 .knee{animation-delay:-.26s}
+.l3 .hip,.l3 .knee{animation-delay:-.12s}.l4 .hip,.l4 .knee{animation-delay:0s}
+.dust circle{fill:var(--ink);opacity:0;animation:dust .8s ease-out infinite}
+.birds{animation:birds 26s linear infinite}.birds path{transform-origin:50% 50%}
+.birds .w{animation:wing .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.weed{animation:weed 7s linear infinite}
+.weedhop{animation:weedhop .7s ease-in-out infinite}
+.lassoloop{transform-origin:0 0;animation:spin .35s linear infinite}
+.controls{position:absolute;right:12px;top:10px;display:flex;gap:6px;z-index:3;flex-wrap:wrap;justify-content:flex-end}
+.controls button{font:600 .8125rem/1 var(--strip);letter-spacing:.08em;text-transform:uppercase;background:rgba(21,15,36,.78);color:#fff;border:1.5px solid rgba(255,255,255,.55);padding:8px 10px;cursor:pointer;min-height:34px}
+.controls button:hover{background:#fff;color:#150f24}
+.controls button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+.line{margin-top:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.banner svg *{animation:none!important}.hip{transform:rotate(-12deg)}.l2 .hip,.l1 .hip{transform:rotate(18deg)}.knee{transform:rotate(30deg)}}
+@media (max-width:640px){.banner{aspect-ratio:5/2;min-height:200px}.controls{top:auto;bottom:10px;right:8px;left:8px;justify-content:center}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="me" href="index.html">Ejovwo Obahor</a><nav><a href="index.html#work">Work</a></nav><a class="fun" href="garden.html">GARDEN</a></header>
+<main>
+  <div class="wrap hero"><p class="strip"><b>Sparks</b> &middot; small one-off ideas</p><h1>Sparks</h1><p class="lead">It came to me in a dream.</p></div>
+  <div class="banner" id="banner" data-scene="site" data-detail="flat" role="img" aria-label="A cowboy on a galloping horse in silhouette, riding across a desert at sunset.">
+    <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f2e"/><stop offset=".55" stop-color="#8f1d2c"/><stop offset="1" stop-color="#e0522a"/></linearGradient>
+      </defs>
+      <rect class="sky" width="1200" height="300"/>
+      <rect class="wash" width="1200" height="300"/>
+      <g class="night"><g class="stars"><circle cx="90" cy="40" r="1.8"/><circle cx="210" cy="78" r="1.4"/><circle cx="330" cy="30" r="2"/><circle cx="450" cy="66" r="1.5"/><circle cx="560" cy="26" r="1.8"/><circle cx="660" cy="84" r="1.3"/><circle cx="1080" cy="38" r="1.8"/><circle cx="1150" cy="92" r="1.4"/><circle cx="1010" cy="70" r="1.5"/><circle cx="140" cy="110" r="1.2"/><circle cx="400" cy="108" r="1.2"/></g><circle class="moon" cx="1010" cy="62" r="20"/><circle cx="1020" cy="56" r="18" fill="#2b0f24"/></g>
+      <circle class="sun" cx="870" cy="160" r="104"/>
+      <g><rect x="750" y="120" width="240" height="3" class="slit"/><rect x="750" y="132" width="240" height="4" class="slit"/><rect x="750" y="145" width="240" height="5" class="slit"/><rect x="750" y="158" width="240" height="7" class="slit"/></g>
+      <g class="far-g"><g class="far"><path d="M0,236 L0,170 L60,166 L84,128 L150,126 L170,164 L260,168 L290,140 L340,138 L362,170 L470,172 L500,112 L548,110 L566,168 L690,172 L720,150 L790,148 L812,176 L930,178 L960,134 L1030,132 L1052,170 L1140,172 L1170,150 L1200,150 L1200,236Z"/><path d="M0,236 L0,170 L60,166 L84,128 L150,126 L170,164 L260,168 L290,140 L340,138 L362,170 L470,172 L500,112 L548,110 L566,168 L690,172 L720,150 L790,148 L812,176 L930,178 L960,134 L1030,132 L1052,170 L1140,172 L1170,150 L1200,150 L1200,236Z" transform="translate(1200 0)"/></g></g>
+      <g class="mid-g"><g class="mid"><path d="M0,236 L0,204 L110,200 L140,184 L220,182 L246,204 L400,208 L430,176 L500,174 L524,206 L640,210 L690,190 L760,190 L786,210 L920,206 L950,186 L1030,184 L1056,206 L1200,204 L1200,236Z"/><path d="M0,236 L0,204 L110,200 L140,184 L220,182 L246,204 L400,208 L430,176 L500,174 L524,206 L640,210 L690,190 L760,190 L786,210 L920,206 L950,186 L1030,184 L1056,206 L1200,204 L1200,236Z" transform="translate(1200 0)"/></g></g>
+      <rect class="ground" y="236" width="1200" height="64"/>
+      <path class="tick a" d="M-200,258 H1400"/>
+      <path class="tick b" d="M-200,282 H1400" style="stroke-width:7;stroke-dasharray:110 190"/>
+      <g class="extra"><g class="birds sil nostroke" style="transform:translateY(0)"><g transform="translate(0 60)"><path class="w" d="M0,0 q8,-8 16,0 q8,-8 16,0 l-2,2 q-6,-5 -14,0 q-8,-5 -14,0z"/></g><g transform="translate(60 40)"><path class="w" d="M0,0 q8,-8 16,0 q8,-8 16,0 l-2,2 q-6,-5 -14,0 q-8,-5 -14,0z"/></g><g transform="translate(110 72)"><path class="w" d="M0,0 q8,-8 16,0 q8,-8 16,0 l-2,2 q-6,-5 -14,0 q-8,-5 -14,0z"/></g><g transform="translate(160 48)"><path class="w" d="M0,0 q8,-8 16,0 q8,-8 16,0 l-2,2 q-6,-5 -14,0 q-8,-5 -14,0z"/></g></g>
+        <g transform="translate(0 244)"><g class="weed"><g class="weedhop"><g class="limb" style="stroke-width:1.6"><circle r="11" fill="none"/><path d="M-10,-2 Q0,-9 10,-2 M-9,5 Q0,-3 9,5 M-4,-10 Q-8,0 -3,10 M4,-10 Q8,0 3,10"/></g></g></g></g></g>
+      <g transform="translate(448 80) scale(1.6)">
+        <g class="extra dust" transform="translate(0 0)"><circle cx="40" cy="104" r="9" style="animation-delay:0s"/><circle cx="34" cy="106" r="7" style="animation-delay:.16s"/><circle cx="44" cy="104" r="8" style="animation-delay:.32s"/><circle cx="38" cy="107" r="6" style="animation-delay:.48s"/><circle cx="120" cy="104" r="7" style="animation-delay:.08s"/><circle cx="126" cy="106" r="6" style="animation-delay:.4s"/></g>
+        <g class="bob">
+          <g class="tailg"><path class="sil" d="M52,46 C36,42 20,48 8,64 C20,56 32,58 40,64 C28,66 18,76 12,90 C28,76 44,68 56,60Z"/></g>
+          <g class="leg l3"><g transform="translate(54 60)"><g class="hip"><path class="sil nostroke" d="M-10,-4 L9,-4 L6,22 L-4,22Z"/><g transform="translate(0 22)"><g class="knee"><path class="sil nostroke" d="M-4,0 L4,0 L3,24 L-3,24Z"/><path class="sil nostroke" d="M-4,23 L4,23 L7,28 L-5,28Z"/></g></g></g></g></g>
+          <g class="leg l4"><g transform="translate(118 60)"><g class="hip"><path class="sil nostroke" d="M-8,-4 L8,-4 L5,22 L-3,22Z"/><g transform="translate(0 22)"><g class="knee"><path class="sil nostroke" d="M-3,0 L3,0 L2.5,24 L-2.5,24Z"/><path class="sil nostroke" d="M-3,23 L4,23 L7,28 L-4,28Z"/></g></g></g></g></g>
+          <path class="sil nostroke" d="M36,50 C34,40 44,36 60,36 C76,38 96,38 112,36 C122,36 130,42 132,52 C132,62 124,68 112,68 C90,70 62,68 48,64 C40,62 36,58 36,50Z"/>
+          <path class="sil nostroke" d="M108,42 C112,26 126,14 140,10 L151,18 C146,28 142,40 138,56 L122,58Z"/>
+          <path class="sil nostroke" d="M139,9 L151,7 L172,28 C178,34 176,41 168,42 L161,41 L147,27Z"/>
+          <path class="sil nostroke" d="M140,10 L141,-1 L147,8Z"/>
+          <path class="sil nostroke" d="M141,12 C130,4 118,10 110,26 C120,18 130,16 144,18Z"/>
+          <g class="leg l1"><g transform="translate(54 60)"><g class="hip"><path class="sil nostroke" d="M-10,-4 L9,-4 L6,22 L-4,22Z"/><g transform="translate(0 22)"><g class="knee"><path class="sil nostroke" d="M-4,0 L4,0 L3,24 L-3,24Z"/><path class="sil nostroke" d="M-4,23 L4,23 L7,28 L-5,28Z"/></g></g></g></g></g>
+          <g class="leg l2"><g transform="translate(118 60)"><g class="hip"><path class="sil nostroke" d="M-8,-4 L8,-4 L5,22 L-3,22Z"/><g transform="translate(0 22)"><g class="knee"><path class="sil nostroke" d="M-3,0 L3,0 L2.5,24 L-2.5,24Z"/><path class="sil nostroke" d="M-3,23 L4,23 L7,28 L-4,28Z"/></g></g></g></g></g>
+          <!-- rider -->
+          <path class="limb" d="M86,42 L104,54 L96,70" style="stroke-width:8"/>
+          <path class="sil nostroke" d="M88,68 L101,68 L104,75 L88,75Z"/>
+          <g class="coat"><path class="sil nostroke" d="M84,42 C72,40 62,32 52,34 C60,42 66,50 78,50Z"/></g>
+          <path class="sil nostroke" d="M80,44 L96,44 L114,16 L100,8Z"/>
+          <circle class="sil nostroke" cx="110" cy="6" r="7.5"/>
+          <ellipse class="sil nostroke" cx="109" cy="1" rx="19" ry="3.4" transform="rotate(-6 109 1)"/>
+          <path class="sil nostroke" d="M99,0 Q99,-13 109,-12 Q112,-15 117,-11 Q121,-6 119,0Z"/>
+          <g class="arm-rein"><path class="limb" d="M108,18 L126,34" style="stroke-width:6"/><path class="rein" d="M126,34 L162,40"/></g>
+          <g class="arm-lasso"><path class="limb" d="M108,18 L122,6 L130,-8" style="stroke-width:6"/><path class="rein" d="M130,-8 L158,-16"/><g transform="translate(158 -16)" class="lasso"><g class="lassoloop"><ellipse rx="24" ry="10" class="rein" style="stroke-width:2.2"/></g></g></g>
+        </g>
+      </g>
+    </svg>
+    <div class="controls">
+      <button type="button" id="b-scene" aria-pressed="false">Scene: Site</button>
+      <button type="button" id="b-detail" aria-pressed="false">Detail: Flat</button>
+      <button type="button" id="b-pause" aria-pressed="false">Pause</button>
+      <button type="button" id="b-sound" aria-pressed="false">Sound: off</button>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr">2026</span> Ejovwo Obahor</span><a href="index.html">Home</a><a href="garden.html">Garden</a><a href="resume.html">Resume</a></div></footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+(function(){
+  var b=document.getElementById('banner');
+  function tog(id,fn){document.getElementById(id).addEventListener('click',fn)}
+  tog('b-scene',function(e){var d=b.dataset.scene==='site'?'dusk':'site';b.dataset.scene=d;e.target.textContent='Scene: '+(d==='site'?'Site':'Dusk');e.target.setAttribute('aria-pressed',d==='dusk')});
+  tog('b-detail',function(e){var d=b.dataset.detail==='flat'?'extras':'flat';b.dataset.detail=d;e.target.textContent='Detail: '+(d==='flat'?'Flat':'Extras');e.target.setAttribute('aria-pressed',d==='extras')});
+  tog('b-pause',function(e){var p=b.classList.toggle('paused');e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p);if(window.__tune)window.__tune.pause(p)});
+})();
+
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext,btn=document.getElementById('b-sound');
+  if(!AC){btn.hidden=true;return}
+  var ctx,master,on=false,paused=false,timer=null,nextT=0,step=0,gen=0,E=.19;
+  var F=function(n){return 440*Math.pow(2,(n-69)/12)};
+  var M={C2:36,D2:38,E2:40,F2:41,G2:43,A2:45,B2:47,D3:50,E3:52,F3:53,G3:55,A3:57,B3:59,C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,G5:79,Gs3:56,Gs4:68};
+  /* Andalusian cadence in A minor, one bar = six eighth notes */
+  var BARS=[
+    {bass:'A2',ch:['E3','A3','C4','E4'],lead:[[0,'E5',2],[2,'C5',1],[3,'A4',3]]},
+    {bass:'G2',ch:['D3','G3','B3','D4'],lead:[[0,'D5',2],[2,'B4',1],[3,'G4',3]]},
+    {bass:'F2',ch:['C3','F3','A3','C4'],lead:[[0,'C5',2],[2,'A4',1],[3,'F4',3]]},
+    {bass:'E2',ch:['B3','E3','Gs3','B3'],lead:[[0,'B4',1],[1,'Gs4',1],[2,'B4',1],[3,'E5',3]]}
+  ];
+  BARS[3].ch=['B2'.replace('B2','B3'),'E4','Gs3','B3'];
+  var CL=[0,2,3];
+  function pluck(f,t,v){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+.35);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.7);o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+.75);o2.stop(t+.75)}
+  function lead(f,t,d,v){var o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter(),l=ctx.createOscillator(),lg=ctx.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=1700;l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.007,t+.18);l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.setValueAtTime(v,t+d-.06);g.gain.exponentialRampToValueAtTime(.0005,t+d+.08);o.connect(lp);lp.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+d+.1);l.stop(t+d+.1)}
+  var nb;function clop(t,v){if(!nb){var n=ctx.sampleRate*.05,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);nb=buf}var s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;bp.type='bandpass';bp.frequency.value=700;bp.Q.value=2.5;g.gain.value=v;s.connect(bp);bp.connect(g);g.connect(master);s.start(t)}
+  function tick(gn){if(gn!==gen||!on||paused)return;
+    while(nextT<ctx.currentTime+.45){
+      var bar=BARS[(step/6|0)%4],k=step%6,t=nextT;
+      if(k===0||k===3)pluck(F(M[bar.bass]),t,.22);
+      if(k===1)pluck(F(M[bar.ch[3]]),t,.1);if(k===2)pluck(F(M[bar.ch[1]]),t,.11);if(k===4)pluck(F(M[bar.ch[2]]),t,.1);if(k===5)pluck(F(M[bar.ch[3]]),t,.11);
+      if(CL.indexOf(k)>-1)clop(t,k===3?.5:.32);
+      bar.lead.forEach(function(L){if(L[0]===k)lead(F(M[L[1]]),t,L[2]*E,.045)});
+      nextT+=E;step++;
+    }
+    timer=setTimeout(function(){tick(gn)},100)}
+  function start(){if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();stop();step=0;nextT=ctx.currentTime+.1;tick(gen)}
+  function stop(){clearTimeout(timer);gen++}
+  btn.addEventListener('click',function(){on=!on;btn.textContent=on?'Sound: on':'Sound: off';btn.setAttribute('aria-pressed',on);if(on&&!paused)start();else stop()});
+  window.__tune={pause:function(p){paused=p;if(on){p?stop():start()}}};
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(on&&!paused)start()});
+})();
+</script>
+</body>
+</html>

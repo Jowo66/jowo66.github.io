@@ -90,7 +90,7 @@ test('serious.html redirects to the home page', async ({ page }) => {
 });
 
 test('case studies and resume load and link back', async ({ page }) => {
-  for (const p of ['mini-gym', 'reverb', 'weather-report', 'resume']) {
+  for (const p of ['mini-gym', 'reverb', 'weather-report', 'resume', 'sparks']) {
     const errs = [];
     page.on('pageerror', e => errs.push(e.message));
     await page.goto('/' + p + '.html');
@@ -108,4 +108,17 @@ test('garden sound chip is off by default and toggles', async ({ page }) => {
   await expect(snd).toHaveText('Sound: on');
   await snd.click();
   await expect(snd).toHaveText('Sound: off');
+});
+
+test('sparks banner switches scene and detail and pauses', async ({ page }) => {
+  await page.goto('/sparks.html');
+  const b = page.locator('#banner');
+  await expect(b).toHaveAttribute('data-scene', 'site');
+  await page.click('#b-scene');
+  await expect(b).toHaveAttribute('data-scene', 'dusk');
+  await page.click('#b-detail');
+  await expect(b).toHaveAttribute('data-detail', 'extras');
+  await page.click('#b-pause');
+  await expect(b).toHaveClass(/paused/);
+  await expect(page.locator('#b-sound')).toHaveText('Sound: off');
 });
