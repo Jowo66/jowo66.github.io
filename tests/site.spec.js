@@ -118,7 +118,10 @@ test('sparks banner switches scene and detail and pauses', async ({ page }) => {
   await expect(b).toHaveAttribute('data-scene', 'dusk');
   await page.click('#b-detail');
   await expect(b).toHaveAttribute('data-detail', 'extras');
+  await expect(b).toHaveAttribute('data-motion', 'steppy');
+  await page.click('#b-motion');
+  await expect(b).toHaveAttribute('data-motion', 'smooth');
   await page.click('#b-pause');
-  await expect(b).toHaveClass(/paused/);
+  expect(await page.evaluate(() => window.__px.paused)).toBe(true);
   await expect(page.locator('#b-sound')).toHaveText('Sound: off');
 });
