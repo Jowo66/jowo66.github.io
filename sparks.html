@@ -72,9 +72,9 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   var KEYS=Object.keys(COL),RGB=KEYS.map(function(k){return H2(COL[k])});
   var SHADE={};
   function tone(a,f){return[Math.min(255,a[0]*f),Math.min(255,a[1]*f),Math.min(255,a[2]*f)]}
-  var PATHS={body:new Path2D('M36,50 C34,40 44,36 60,36 C76,38 96,38 112,36 C122,36 130,42 132,52 C132,62 124,68 112,68 C90,70 62,68 48,64 C40,62 36,58 36,50Z'),
-    neck:new Path2D('M108,42 C112,26 126,14 140,10 L151,18 C146,28 142,40 138,56 L122,58Z'),
-    head:new Path2D('M139,9 L151,7 L172,28 C178,34 176,41 168,42 L161,41 L147,27Z'),
+  var PATHS={body:new Path2D('M38,50 C37,42 46,40 60,40 C76,41 96,41 112,39 C121,39 128,43 130,50 C130,57 123,62 112,62 C92,63 66,61 52,59 C43,58 38,55 38,50Z'),
+    neck:new Path2D('M110,44 C114,30 127,17 140,12 L149,19 C146,28 143,40 140,54 L125,55Z'),
+    head:new Path2D('M139,10 L150,8 L171,28 C176,33 174,38 168,39 L161,38 L147,27Z'),
     ear:new Path2D('M140,10 L141,-1 L147,8Z'),
     mane:new Path2D('M141,12 C130,4 118,10 110,26 C120,18 130,16 144,18Z'),
     tail:new Path2D('M52,46 C36,42 20,48 8,64 C20,56 32,58 40,64 C28,66 18,76 12,90 C28,76 44,68 56,60Z')};
@@ -91,10 +91,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function leg(hx,hy,front,off,t,col){
     var k=kf2(front?HKF:HKH,t/CY+off),hp=k[0],kn=k[1];
     g2.save();g2.translate(hx,hy);g2.rotate(hp*Math.PI/180);
-    poly(front?[-8,-4,8,-4,5,22,-3,22]:[-10,-4,9,-4,6,22,-4,22],col);
+    poly(front?[-6,-4,6,-4,4,22,-2.5,22]:[-8,-4,7,-4,5,22,-3,22],col);
     g2.translate(0,22);g2.rotate(kn*Math.PI/180);
-    poly(front?[-3,0,3,0,2.5,24,-2.5,24]:[-4,0,4,0,3,24,-3,24],col);
-    poly(front?[-3,23,4,23,7,29,-4,29]:[-4,23,4,23,7,29,-5,29],col);
+    poly(front?[-2.4,0,2.4,0,2,24,-2,24]:[-3,0,3,0,2.2,24,-2.2,24],col);
+    poly(front?[-2.4,23,3,23,6,28,-3,28]:[-3,23,3,23,6,28,-4,28],col);
     g2.restore()}
   function sprite(t,lasso){
     sg.setTransform(1,0,0,1,0,0);sg.clearRect(0,0,SW,SH);
@@ -102,28 +102,28 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     var ph=((t%CY)+CY)%CY/CY,bob=kf(BOB,ph),tl=Math.sin(t*2*Math.PI/.3)*7*Math.PI/180,fl=Math.sin(t*2*Math.PI/.3);
     g2.translate(0,bob);
     g2.save();g2.translate(50,46);g2.rotate(tl);g2.translate(-50,-46);g2.fillStyle=COL.far;g2.fill(PATHS.tail);g2.restore();
-    leg(54,60,false,-.14,t,COL.far);leg(118,60,true,.12,t,COL.far);
+    leg(56,57,false,-.14,t,COL.far);leg(118,56,true,.12,t,COL.far);
     g2.fillStyle=COL.horse;g2.fill(PATHS.body);g2.fill(PATHS.neck);g2.fill(PATHS.head);g2.fill(PATHS.ear);g2.fill(PATHS.mane);
-    leg(54,60,false,0,t,COL.horse);leg(118,60,true,0,t,COL.horse);
+    leg(56,57,false,0,t,COL.horse);leg(118,56,true,0,t,COL.horse);
     /* rider: seated, leaning into the gallop */
-    var R=COL.rider;
+    var R=COL.rider;g2.translate(0,3);
     g2.fillStyle=R;g2.beginPath();g2.ellipse(72,35,6,3.4,0,0,7);g2.fill();                     /* bedroll */
     poly([78,40,81,32,98,32,104,38,100,45,80,45],R);                                          /* saddle */
-    limb(92,41,110,51,12,9,R);limb(110,51,100,68,9,6,R);                                      /* thigh, calf */
+    limb(92,41,110,51,9,7,R);limb(110,51,100,68,7,5,R);                                      /* thigh, calf */
     poly([93,64,104,64,112,73,111,76,90,76,90,70],R);                                         /* boot with heel */
     poly([88,70,93,70,93,74,88,74],R);poly([85,72,89,70,89,76],R);                            /* spur */
     g2.save();g2.translate(88,40);g2.rotate(fl*5*Math.PI/180);g2.translate(-88,-40);
     poly([90,44,80,36,64,27,48,24,40,31,56,37,70,45,88,50],R);                                /* coat tails streaming */
     poly([86,38,70,28,58,24,56,30,70,38],R);g2.restore();
-    g2.fillStyle=R;g2.beginPath();g2.moveTo(82,41);g2.bezierCurveTo(82,30,90,20,100,13);g2.lineTo(113,15);g2.bezierCurveTo(116,26,111,34,106,42);g2.closePath();g2.fill();   /* torso */
+    g2.fillStyle=R;g2.beginPath();g2.moveTo(86,41);g2.bezierCurveTo(86,30,92,20,100,13);g2.lineTo(111,15);g2.bezierCurveTo(113,26,109,34,104,42);g2.closePath();g2.fill();   /* torso */
     g2.save();g2.translate(106,13);g2.rotate(fl*7*Math.PI/180);g2.translate(-106,-13);poly([107,11,92,7,80,10,78,16,92,15,107,17],R);g2.restore();   /* bandana tail */
-    seg(108,14,113,7,6,R);
-    g2.fillStyle=R;g2.beginPath();g2.arc(114,3,6.2,0,7);g2.fill();                            /* head */
+    seg(108,14,113,7,4.5,R);
+    g2.fillStyle=R;g2.beginPath();g2.arc(114,3,5.6,0,7);g2.fill();                            /* head */
     g2.beginPath();g2.ellipse(114,-1.5,18,3.2,-.1,0,7);g2.fill();                             /* hat brim */
     poly([105,-2,105,-9,109,-13,114,-10,119,-13,123,-9,123,-2],R);                            /* crown with crease */
-    if(lasso){var a=t*2*Math.PI/.7;limb(105,19,118,8,7,6,R);limb(118,8,129,-5,6,5,R);g2.beginPath();g2.arc(130,-6,3.4,0,7);g2.fill();
+    if(lasso){var a=t*2*Math.PI/.7;limb(105,19,118,8,5.5,4.5,R);limb(118,8,129,-5,4.5,4,R);g2.beginPath();g2.arc(130,-6,3.4,0,7);g2.fill();
       seg(130,-6,158,-15,3,R);g2.strokeStyle=R;g2.lineWidth=3.2;g2.beginPath();g2.ellipse(158,-15,Math.max(2,Math.abs(24*Math.cos(a))),10,0,0,7);g2.stroke()}
-    else{limb(105,19,111,31,7,6,R);limb(111,31,125,33,6,5,R);g2.fillStyle=R;g2.beginPath();g2.arc(126,33,3.6,0,7);g2.fill();seg(126,33,163,39,3,R)}
+    else{limb(105,19,111,31,5.5,4.5,R);limb(111,31,125,33,4.5,4,R);g2.fillStyle=R;g2.beginPath();g2.arc(126,33,3.6,0,7);g2.fill();seg(126,33,163,39,3,R)}
     sg.setTransform(1,0,0,1,0,0);
     var im=sg.getImageData(0,0,SW,SH),d=im.data,n=SW*SH,idx=new Int16Array(n).fill(-1),i,x,y;
     for(i=0;i<n;i++){if(d[i*4+3]<128)continue;var r=d[i*4],gg=d[i*4+1],b=d[i*4+2],best=0,bd=1e9;for(var k=0;k<RGB.length;k++){var q=RGB[k],e=(q[0]-r)*(q[0]-r)+(q[1]-gg)*(q[1]-gg)+(q[2]-b)*(q[2]-b);if(e<bd){bd=e;best=k}}idx[i]=best}
@@ -160,7 +160,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     if(ex){for(var k=0;k<4;k++){var bx=Math.round(W+10-((ts*13+k*(W/4+12))%(W+40)));bird(bx,Math.round(gy*.2+k*6+((k*7)&5)),Math.floor(ts*5+k)&1,ink)}
       var wx=Math.round(W+12-((ts*70)%(W+40)));weed(wx,gy+Math.round((H-gy)*.5)-Math.round(Math.abs(Math.sin(ts*6))*7),-ts*9,dusk?'#5a2a22':'#7a5a30')}
     sprite(tp,ex&&dusk);
-    var dx=Math.round(W/2-29),dy=gy+3-Math.round(OY+114*SS);
+    var dx=Math.round(W/2-29),dy=gy+3-Math.round(OY+112*SS);
     g.drawImage(sc,dx,dy);
     if(ex){var dc=C(S.dust);for(var j=0;j<7;j++){var u=((ts*1.25+j/7)%1),hx=dx+(j%2?38:20)-Math.round(u*22),hy=gy+2-Math.round(u*6),sz=1+Math.floor(u*3);if(u>.55&&((j+Math.floor(u*10))&1))continue;rect(hx,hy-sz,sz,sz,dc)}}
   };
