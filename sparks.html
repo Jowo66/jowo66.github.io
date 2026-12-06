@@ -68,9 +68,9 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function disc(cx,cy,r,c,skip){g.fillStyle=c;for(var dy=-r;dy<=r;dy++){if(skip&&skip(dy))continue;var hw=Math.round(Math.sqrt(r*r-dy*dy+.5));g.fillRect(cx-hw,cy+dy,hw*2+1,1)}}
   /* ---------- sprite ---------- */
   var SW=100,SH=82,sc=document.createElement('canvas');sc.width=SW;sc.height=SH;var sg=sc.getContext('2d',{willReadFrequently:true});
-  var COL={coat:'#8b5a2b',coatD:'#6a4121',mane:'#2c1a10',hoof:'#1a0f0a',sock:'#e6dcc6',saddle:'#7a3b1e',blanket:'#b8342a',roll:'#3d6a8a',duster:'#c0904f',bandana:'#d23a2a',skin:'#e2a97a',hat:'#6b4423',band:'#2c1a10',jean:'#3b4f78',boot:'#3b2416',spur:'#f2c94c',rope:'#e8dcb0',rein:'#2c1a10',out:'#140a06'};
+  var COL={horse:'#1b1424',far:'#2d2440',rider:'#06040a',rope:'#06040a',out:'#06040a'};
   var KEYS=Object.keys(COL),RGB=KEYS.map(function(k){return H2(COL[k])});
-  var SHADE={coat:1,coatD:1,duster:1,jean:1,hat:1,boot:1,saddle:1,mane:0,skin:1};
+  var SHADE={};
   function tone(a,f){return[Math.min(255,a[0]*f),Math.min(255,a[1]*f),Math.min(255,a[2]*f)]}
   var PATHS={body:new Path2D('M36,50 C34,40 44,36 60,36 C76,38 96,38 112,36 C122,36 130,42 132,52 C132,62 124,68 112,68 C90,70 62,68 48,64 C40,62 36,58 36,50Z'),
     neck:new Path2D('M108,42 C112,26 126,14 140,10 L151,18 C146,28 142,40 138,56 L122,58Z'),
@@ -79,7 +79,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     mane:new Path2D('M141,12 C130,4 118,10 110,26 C120,18 130,16 144,18Z'),
     tail:new Path2D('M52,46 C36,42 20,48 8,64 C20,56 32,58 40,64 C28,66 18,76 12,90 C28,76 44,68 56,60Z')};
   function poly(a,c){g2.fillStyle=c;g2.beginPath();g2.moveTo(a[0],a[1]);for(var i=2;i<a.length;i+=2)g2.lineTo(a[i],a[i+1]);g2.closePath();g2.fill()}
-  var g2=sg;
+  var g2=sg,SS=.3,OX=4,OY=9;
+  function limb(x1,y1,x2,y2,w1,w2,c){var a=Math.atan2(y2-y1,x2-x1)+Math.PI/2,c1=Math.cos(a),s1=Math.sin(a);poly([x1+c1*w1/2,y1+s1*w1/2,x2+c1*w2/2,y2+s1*w2/2,x2-c1*w2/2,y2-s1*w2/2,x1-c1*w1/2,y1-s1*w1/2],c);g2.fillStyle=c;g2.beginPath();g2.arc(x1,y1,w1/2,0,7);g2.arc(x2,y2,w2/2,0,7);g2.fill()}
   function seg(x1,y1,x2,y2,w,c){g2.strokeStyle=c;g2.lineWidth=w;g2.lineCap='round';g2.lineJoin='round';g2.beginPath();g2.moveTo(x1,y1);g2.lineTo(x2,y2);g2.stroke()}
   function kf(a,p){p=((p%1)+1)%1;for(var i=0;i<a.length-1;i++){if(p>=a[i][0]&&p<=a[i+1][0]){var t=(p-a[i][0])/(a[i+1][0]-a[i][0]);t=t*t*(3-2*t);return a[i][1]+(a[i+1][1]-a[i][1])*t}}return a[a.length-1][1]}
   /* leg keyframes [phase, hip, knee] read from a 3D horse gallop reference: stance, push-off, fold, reach, land. Cycle 0.56s */
@@ -87,41 +88,42 @@ document.getElementById('yr').textContent=new Date().getFullYear();
       HKF=[[0,10,0],[.14,35,30],[.29,15,100],[.43,-30,80],[.57,-50,30],[.71,-55,5],[.86,-15,0],[1,10,0]],
       BOB=[[0,0],[.25,-3],[.6,2],[1,0]];
   function kf2(a,p){p=((p%1)+1)%1;for(var i=0;i<a.length-1;i++){if(p>=a[i][0]&&p<=a[i+1][0]){var t=(p-a[i][0])/(a[i+1][0]-a[i][0]);t=t*t*(3-2*t);return[a[i][1]+(a[i+1][1]-a[i][1])*t,a[i][2]+(a[i+1][2]-a[i][2])*t]}}return[a[0][1],a[0][2]]}
-  function leg(hx,hy,front,off,t,col,sock){
+  function leg(hx,hy,front,off,t,col){
     var k=kf2(front?HKF:HKH,t/CY+off),hp=k[0],kn=k[1];
     g2.save();g2.translate(hx,hy);g2.rotate(hp*Math.PI/180);
     poly(front?[-8,-4,8,-4,5,22,-3,22]:[-10,-4,9,-4,6,22,-4,22],col);
     g2.translate(0,22);g2.rotate(kn*Math.PI/180);
     poly(front?[-3,0,3,0,2.5,24,-2.5,24]:[-4,0,4,0,3,24,-3,24],col);
-    if(sock)poly([-3,14,3,14,2.5,24,-2.5,24],COL.sock);
-    poly(front?[-3,23,4,23,7,29,-4,29]:[-4,23,4,23,7,29,-5,29],COL.hoof);
+    poly(front?[-3,23,4,23,7,29,-4,29]:[-4,23,4,23,7,29,-5,29],col);
     g2.restore()}
   function sprite(t,lasso){
     sg.setTransform(1,0,0,1,0,0);sg.clearRect(0,0,SW,SH);
-    sg.setTransform(.5,0,0,.5,5,14);
+    sg.setTransform(SS,0,0,SS,OX,OY);
     var ph=((t%CY)+CY)%CY/CY,bob=kf(BOB,ph),tl=Math.sin(t*2*Math.PI/.3)*7*Math.PI/180,fl=Math.sin(t*2*Math.PI/.3);
     g2.translate(0,bob);
-    g2.save();g2.translate(50,46);g2.rotate(tl);g2.translate(-50,-46);g2.fillStyle=COL.mane;g2.fill(PATHS.tail);g2.restore();
-    leg(54,60,false,-.14,t,COL.coatD,false);leg(118,60,true,.12,t,COL.coatD,false);
-    g2.fillStyle=COL.coat;g2.fill(PATHS.body);g2.fill(PATHS.neck);g2.fill(PATHS.head);g2.fillStyle=COL.mane;g2.fill(PATHS.ear);g2.fill(PATHS.mane);
-    leg(54,60,false,0,t,COL.coat,false);leg(118,60,true,0,t,COL.coat,true);
-    poly([70,38,104,38,102,50,74,50],COL.blanket);
-    g2.fillStyle=COL.roll;g2.beginPath();g2.ellipse(72,35,6,3.4,0,0,7);g2.fill();
-    poly([76,40,80,33,98,33,104,39,100,46,80,46],COL.saddle);g2.fillStyle=COL.saddle;g2.fillRect(99,31,4,4);
-    seg(86,42,104,54,9,COL.jean);seg(104,54,96,70,8,COL.jean);
-    poly([88,66,101,66,104,76,88,76],COL.boot);poly([88,64,100,64,100,70,88,70],COL.boot);
-    poly([81,70,88,70,88,74,81,74],COL.spur);poly([78,72,82,70,82,76],COL.spur);
-    g2.save();g2.translate(86,40);g2.rotate(fl*5*Math.PI/180);g2.translate(-86,-40);
-    poly([88,44,80,36,62,26,46,24,40,32,56,38,70,46,86,50],COL.duster);g2.restore();
-    poly([80,44,96,44,114,16,100,8],COL.duster);
-    g2.save();g2.translate(102,14);g2.rotate(fl*6*Math.PI/180);g2.translate(-102,-14);poly([100,11,80,6,70,13,82,18,100,19],COL.bandana);g2.restore();
-    poly([99,11,115,11,108,24],COL.bandana);
-    g2.fillStyle=COL.skin;g2.beginPath();g2.arc(110,6,7.5,0,7);g2.fill();
-    g2.fillStyle=COL.hat;g2.beginPath();g2.ellipse(109,0,21,3.8,-.1,0,7);g2.fill();
-    poly([98,0,99,-8,102,-14,109,-11,116,-14,120,-8,121,0],COL.hat);poly([98,-3,121,-3,121,0,98,0],COL.band);
-    if(lasso){var a=t*2*Math.PI/.7;seg(108,18,122,6,7,COL.duster);seg(122,6,130,-8,7,COL.duster);g2.fillStyle=COL.skin;g2.beginPath();g2.arc(131,-9,3.2,0,7);g2.fill();
-      seg(131,-9,158,-16,2.6,COL.rope);g2.strokeStyle=COL.rope;g2.lineWidth=3;g2.beginPath();g2.ellipse(158,-16,Math.max(2,Math.abs(24*Math.cos(a))),10,0,0,7);g2.stroke()}
-    else{seg(108,18,126,34,7,COL.duster);g2.fillStyle=COL.skin;g2.beginPath();g2.arc(127,35,3.4,0,7);g2.fill();seg(127,35,162,42,2.4,COL.rein)}
+    g2.save();g2.translate(50,46);g2.rotate(tl);g2.translate(-50,-46);g2.fillStyle=COL.far;g2.fill(PATHS.tail);g2.restore();
+    leg(54,60,false,-.14,t,COL.far);leg(118,60,true,.12,t,COL.far);
+    g2.fillStyle=COL.horse;g2.fill(PATHS.body);g2.fill(PATHS.neck);g2.fill(PATHS.head);g2.fill(PATHS.ear);g2.fill(PATHS.mane);
+    leg(54,60,false,0,t,COL.horse);leg(118,60,true,0,t,COL.horse);
+    /* rider: seated, leaning into the gallop */
+    var R=COL.rider;
+    g2.fillStyle=R;g2.beginPath();g2.ellipse(72,35,6,3.4,0,0,7);g2.fill();                     /* bedroll */
+    poly([78,40,81,32,98,32,104,38,100,45,80,45],R);                                          /* saddle */
+    limb(92,41,110,51,12,9,R);limb(110,51,100,68,9,6,R);                                      /* thigh, calf */
+    poly([93,64,104,64,112,73,111,76,90,76,90,70],R);                                         /* boot with heel */
+    poly([88,70,93,70,93,74,88,74],R);poly([85,72,89,70,89,76],R);                            /* spur */
+    g2.save();g2.translate(88,40);g2.rotate(fl*5*Math.PI/180);g2.translate(-88,-40);
+    poly([90,44,80,36,64,27,48,24,40,31,56,37,70,45,88,50],R);                                /* coat tails streaming */
+    poly([86,38,70,28,58,24,56,30,70,38],R);g2.restore();
+    g2.fillStyle=R;g2.beginPath();g2.moveTo(82,41);g2.bezierCurveTo(82,30,90,20,100,13);g2.lineTo(113,15);g2.bezierCurveTo(116,26,111,34,106,42);g2.closePath();g2.fill();   /* torso */
+    g2.save();g2.translate(106,13);g2.rotate(fl*7*Math.PI/180);g2.translate(-106,-13);poly([107,11,92,7,80,10,78,16,92,15,107,17],R);g2.restore();   /* bandana tail */
+    seg(108,14,113,7,6,R);
+    g2.fillStyle=R;g2.beginPath();g2.arc(114,3,6.2,0,7);g2.fill();                            /* head */
+    g2.beginPath();g2.ellipse(114,-1.5,18,3.2,-.1,0,7);g2.fill();                             /* hat brim */
+    poly([105,-2,105,-9,109,-13,114,-10,119,-13,123,-9,123,-2],R);                            /* crown with crease */
+    if(lasso){var a=t*2*Math.PI/.7;limb(105,19,118,8,7,6,R);limb(118,8,129,-5,6,5,R);g2.beginPath();g2.arc(130,-6,3.4,0,7);g2.fill();
+      seg(130,-6,158,-15,3,R);g2.strokeStyle=R;g2.lineWidth=3.2;g2.beginPath();g2.ellipse(158,-15,Math.max(2,Math.abs(24*Math.cos(a))),10,0,0,7);g2.stroke()}
+    else{limb(105,19,111,31,7,6,R);limb(111,31,125,33,6,5,R);g2.fillStyle=R;g2.beginPath();g2.arc(126,33,3.6,0,7);g2.fill();seg(126,33,163,39,3,R)}
     sg.setTransform(1,0,0,1,0,0);
     var im=sg.getImageData(0,0,SW,SH),d=im.data,n=SW*SH,idx=new Int16Array(n).fill(-1),i,x,y;
     for(i=0;i<n;i++){if(d[i*4+3]<128)continue;var r=d[i*4],gg=d[i*4+1],b=d[i*4+2],best=0,bd=1e9;for(var k=0;k<RGB.length;k++){var q=RGB[k],e=(q[0]-r)*(q[0]-r)+(q[1]-gg)*(q[1]-gg)+(q[2]-b)*(q[2]-b);if(e<bd){bd=e;best=k}}idx[i]=best}
@@ -158,9 +160,9 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     if(ex){for(var k=0;k<4;k++){var bx=Math.round(W+10-((ts*13+k*(W/4+12))%(W+40)));bird(bx,Math.round(gy*.2+k*6+((k*7)&5)),Math.floor(ts*5+k)&1,ink)}
       var wx=Math.round(W+12-((ts*70)%(W+40)));weed(wx,gy+Math.round((H-gy)*.5)-Math.round(Math.abs(Math.sin(ts*6))*7),-ts*9,dusk?'#5a2a22':'#7a5a30')}
     sprite(tp,ex&&dusk);
-    var dx=Math.round(W/2-50),dy=gy+3-(14+Math.round(110*.5)+2);
+    var dx=Math.round(W/2-29),dy=gy+3-Math.round(OY+114*SS);
     g.drawImage(sc,dx,dy);
-    if(ex){var dc=C(S.dust);for(var j=0;j<7;j++){var u=((ts*1.25+j/7)%1),hx=dx+(j%2?66:31)-Math.round(u*40),hy=gy+2-Math.round(u*6),sz=1+Math.floor(u*3);if(u>.55&&((j+Math.floor(u*10))&1))continue;rect(hx,hy-sz,sz,sz,dc)}}
+    if(ex){var dc=C(S.dust);for(var j=0;j<7;j++){var u=((ts*1.25+j/7)%1),hx=dx+(j%2?38:20)-Math.round(u*22),hy=gy+2-Math.round(u*6),sz=1+Math.floor(u*3);if(u>.55&&((j+Math.floor(u*10))&1))continue;rect(hx,hy-sz,sz,sz,dc)}}
   };
   function frame(now){if(frame.l==null)frame.l=now;var dt=Math.min(.05,(now-frame.l)/1000);frame.l=now;if(!px.paused&&vis&&!RM)T+=dt;if(vis)px.draw();requestAnimationFrame(frame)}
   px.setT=function(t){T=t;px.draw()};
