@@ -73,10 +73,10 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   var SHADE={};
   function tone(a,f){return[Math.min(255,a[0]*f),Math.min(255,a[1]*f),Math.min(255,a[2]*f)]}
   var PATHS={body:new Path2D('M38,50 C37,42 46,40 60,40 C76,41 96,41 112,39 C121,39 128,43 130,50 C130,57 123,62 112,62 C92,63 66,61 52,59 C43,58 38,55 38,50Z'),
-    neck:new Path2D('M110,44 C114,30 127,17 140,12 L149,19 C146,28 143,40 140,54 L125,55Z'),
-    head:new Path2D('M139,10 L150,8 L171,28 C176,33 174,38 168,39 L161,38 L147,27Z'),
-    ear:new Path2D('M140,10 L141,-1 L147,8Z'),
-    mane:new Path2D('M141,12 C130,4 118,10 110,26 C120,18 130,16 144,18Z'),
+    neck:new Path2D('M104,42 C108,28 120,12 136,5 L147,11 C146,22 144,33 141,45 C139,54 134,59 126,60 L108,56Z'),
+    head:new Path2D('M137,5 C151,7 163,16 174,25 C177,28 176,32 172,34 C166,35 160,31 154,26 C150,22 147,16 145,10 C141,9 138,8 137,5Z'),
+    ear:new Path2D('M139,6 L140,-6 L146,5 M143,6 L147,-4 L151,6Z'),
+    mane:new Path2D('M139,3 C128,-3 113,6 102,26 C111,17 124,14 141,13Z'),
     tail:new Path2D('M52,46 C36,42 20,48 8,64 C20,56 32,58 40,64 C28,66 18,76 12,90 C28,76 44,68 56,60Z')};
   function poly(a,c){g2.fillStyle=c;g2.beginPath();g2.moveTo(a[0],a[1]);for(var i=2;i<a.length;i+=2)g2.lineTo(a[i],a[i+1]);g2.closePath();g2.fill()}
   var g2=sg,SS=.3,OX=4,OY=9;
@@ -123,7 +123,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     poly([105,-2,105,-9,109,-13,114,-10,119,-13,123,-9,123,-2],R);                            /* crown with crease */
     if(lasso){var a=t*2*Math.PI/.7;limb(105,19,118,8,5.5,4.5,R);limb(118,8,129,-5,4.5,4,R);g2.beginPath();g2.arc(130,-6,3.4,0,7);g2.fill();
       seg(130,-6,158,-15,3,R);g2.strokeStyle=R;g2.lineWidth=3.2;g2.beginPath();g2.ellipse(158,-15,Math.max(2,Math.abs(24*Math.cos(a))),10,0,0,7);g2.stroke()}
-    else{limb(105,19,111,31,5.5,4.5,R);limb(111,31,125,33,4.5,4,R);g2.fillStyle=R;g2.beginPath();g2.arc(126,33,3.6,0,7);g2.fill();seg(126,33,163,39,3,R)}
+    else{limb(105,19,111,31,5.5,4.5,R);limb(111,31,125,33,4.5,4,R);g2.fillStyle=R;g2.beginPath();g2.arc(126,33,3.6,0,7);g2.fill();seg(126,33,157,28,3,R)}
     sg.setTransform(1,0,0,1,0,0);
     var im=sg.getImageData(0,0,SW,SH),d=im.data,n=SW*SH,idx=new Int16Array(n).fill(-1),i,x,y;
     for(i=0;i<n;i++){if(d[i*4+3]<128)continue;var r=d[i*4],gg=d[i*4+1],b=d[i*4+2],best=0,bd=1e9;for(var k=0;k<RGB.length;k++){var q=RGB[k],e=(q[0]-r)*(q[0]-r)+(q[1]-gg)*(q[1]-gg)+(q[2]-b)*(q[2]-b);if(e<bd){bd=e;best=k}}idx[i]=best}
