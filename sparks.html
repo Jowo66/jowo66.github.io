@@ -31,12 +31,9 @@
 <header class="bar"><a class="me" href="index.html">Ejovwo Obahor</a><nav><a href="index.html#work">Work</a></nav><a class="fun" href="garden.html">GARDEN</a></header>
 <main>
   <div class="wrap hero"><p class="strip"><b>Sparks</b> &middot; small one-off ideas</p><h1>Sparks</h1><p class="lead">It came to me in a dream.</p></div>
-  <div class="banner" id="banner" data-scene="site" data-detail="flat" data-motion="steppy" role="img" aria-label="A pixel-art cowboy on a galloping horse riding across a desert at sunset.">
+  <div class="banner" id="banner" role="img" aria-label="A pixel-art cowboy on a galloping horse riding across a desert at sunset.">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="controls">
-      <button type="button" id="b-scene" aria-pressed="false">Scene: Site</button>
-      <button type="button" id="b-detail" aria-pressed="false">Detail: Flat</button>
-      <button type="button" id="b-motion" aria-pressed="false">Motion: Steppy</button>
       <button type="button" id="b-pause" aria-pressed="false">Pause</button>
       <button type="button" id="b-sound" aria-pressed="false">Sound: off</button>
     </div>
@@ -127,13 +124,13 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   function weed(x,y,a,c){g.fillStyle=c;for(var i=-5;i<=5;i++)for(var j=-5;j<=5;j++){var d=Math.sqrt(i*i+j*j);if(d>3.3&&d<4.6)g.fillRect(x+i,y+j,1,1)}for(var q=0;q<2;q++){var an=a+q*Math.PI/2;for(var s=-3;s<=3;s++)g.fillRect(Math.round(x+Math.cos(an)*s),Math.round(y+Math.sin(an)*s),1,1)}}
   px.draw=function(){
     if(!W)return;
-    var ex=B.dataset.detail==='extras',dusk=B.dataset.scene==='dusk',S=dusk?SCN.dusk:SCN.site,steppy=B.dataset.motion==='steppy';
+    var ex=true,dusk=true,S=SCN.dusk,steppy=true;
     var ts=steppy?Math.floor(T*10)/10:T,tp=steppy?Math.floor(T/(CY/12))*(CY/12):T,w=dusk?wash():0;
     back(S,w,ts,dusk);
     var ink=C(S.ink);
     if(ex){for(var k=0;k<4;k++){var bx=Math.round(W+10-((ts*13+k*(W/4+12))%(W+40)));bird(bx,Math.round(gy*.18+k*6+((k*7)&5)),Math.floor(ts*5+k)&1,ink)}
       var wx=Math.round(W+12-((ts*70)%(W+40)));weed(wx,gy+7-Math.round(Math.abs(Math.sin(ts*6))*5),-ts*9,dusk?'#5a2a22':'#3a2c60')}
-    sprite(tp,ex&&dusk);
+    sprite(tp,false);
     var dx=Math.round(W/2-(HX+16)),dy=gy+3-(HY+FOOT);
     g.drawImage(sc,dx,dy);
     if(ex){var dc=C(S.dust);for(var j=0;j<6;j++){var u=((ts*1.25+j/6)%1),hx=dx+HX+(j%2?22:6)-Math.round(u*11),hy=gy+2-Math.round(u*3),sz=1+Math.floor(u*2);if(u>.55&&((j+Math.floor(u*10))&1))continue;rect(hx,hy-sz,sz,sz,dc)}}
@@ -151,9 +148,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){
   var b=document.getElementById('banner');
   function tog(id,fn){document.getElementById(id).addEventListener('click',fn)}
-  tog('b-scene',function(e){var d=b.dataset.scene==='site'?'dusk':'site';b.dataset.scene=d;e.target.textContent='Scene: '+(d==='site'?'Site':'Dusk');e.target.setAttribute('aria-pressed',d==='dusk');window.__px&&window.__px.draw()});
-  tog('b-detail',function(e){var d=b.dataset.detail==='flat'?'extras':'flat';b.dataset.detail=d;e.target.textContent='Detail: '+(d==='flat'?'Flat':'Extras');e.target.setAttribute('aria-pressed',d==='extras');window.__px&&window.__px.draw()});
-  tog('b-motion',function(e){var d=b.dataset.motion==='steppy'?'smooth':'steppy';b.dataset.motion=d;e.target.textContent='Motion: '+(d==='steppy'?'Steppy':'Smooth');e.target.setAttribute('aria-pressed',d==='smooth')});
   tog('b-pause',function(e){var p=!window.__px.paused;window.__px.paused=p;e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p);if(window.__tune)window.__tune.pause(p);window.__px.draw()});
 })();
 

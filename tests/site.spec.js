@@ -110,17 +110,9 @@ test('garden sound chip is off by default and toggles', async ({ page }) => {
   await expect(snd).toHaveText('Sound: off');
 });
 
-test('sparks banner switches scene and detail and pauses', async ({ page }) => {
+test('sparks banner pauses and has sound toggle', async ({ page }) => {
   await page.goto('/sparks.html');
-  const b = page.locator('#banner');
-  await expect(b).toHaveAttribute('data-scene', 'site');
-  await page.click('#b-scene');
-  await expect(b).toHaveAttribute('data-scene', 'dusk');
-  await page.click('#b-detail');
-  await expect(b).toHaveAttribute('data-detail', 'extras');
-  await expect(b).toHaveAttribute('data-motion', 'steppy');
-  await page.click('#b-motion');
-  await expect(b).toHaveAttribute('data-motion', 'smooth');
+  await expect(page.locator('#b-scene, #b-detail, #b-motion')).toHaveCount(0);
   await page.click('#b-pause');
   expect(await page.evaluate(() => window.__px.paused)).toBe(true);
   await expect(page.locator('#b-sound')).toHaveText('Sound: off');
