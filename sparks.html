@@ -35,7 +35,6 @@
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="controls">
       <button type="button" id="b-pause" aria-pressed="false">Pause</button>
-      <button type="button" id="b-sound" aria-pressed="false">Sound: off</button>
       <button type="button" id="b-next">Next scene</button>
     </div>
   </div>
@@ -168,55 +167,15 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   if('ResizeObserver'in window)new ResizeObserver(size).observe(B);else addEventListener('resize',size);
   size();requestAnimationFrame(frame);
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener&&matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){RM=e.matches});
-  var soundBtn=document.getElementById('b-sound');
   document.getElementById('b-next').addEventListener('click',function(){
     idx=(idx+1)%SCENE_COUNT;
-    if(idx!==0&&window.__tune)window.__tune.turnOff();
-    soundBtn.style.display=idx===0?'':'none';
     B.setAttribute('aria-label',idx===0?'A pixel-art cowboy on a galloping horse riding across a desert at sunset.':GSCENES[idx-1].alt);
     draw();
   });
 })();
 
 (function(){
-  var b=document.getElementById('banner');
-  function tog(id,fn){document.getElementById(id).addEventListener('click',fn)}
-  tog('b-pause',function(e){var p=!window.__px.paused;window.__px.paused=p;e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p);if(window.__tune)window.__tune.pause(p);window.__px.draw()});
-})();
-
-(function(){
-  var AC=window.AudioContext||window.webkitAudioContext,btn=document.getElementById('b-sound');
-  if(!AC){btn.hidden=true;return}
-  var ctx,master,on=false,paused=false,timer=null,nextT=0,step=0,gen=0,E=.19;
-  var F=function(n){return 440*Math.pow(2,(n-69)/12)};
-  var M={C2:36,D2:38,E2:40,F2:41,G2:43,A2:45,B2:47,D3:50,E3:52,F3:53,G3:55,A3:57,B3:59,C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76,G5:79,Gs3:56,Gs4:68};
-  /* Andalusian cadence in A minor, one bar = six eighth notes */
-  var BARS=[
-    {bass:'A2',ch:['E3','A3','C4','E4'],lead:[[0,'E5',2],[2,'C5',1],[3,'A4',3]]},
-    {bass:'G2',ch:['D3','G3','B3','D4'],lead:[[0,'D5',2],[2,'B4',1],[3,'G4',3]]},
-    {bass:'F2',ch:['C3','F3','A3','C4'],lead:[[0,'C5',2],[2,'A4',1],[3,'F4',3]]},
-    {bass:'E2',ch:['B3','E3','Gs3','B3'],lead:[[0,'B4',1],[1,'Gs4',1],[2,'B4',1],[3,'E5',3]]}
-  ];
-  BARS[3].ch=['B2'.replace('B2','B3'),'E4','Gs3','B3'];
-  var CL=[0,2,3];
-  function pluck(f,t,v){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(500,t+.35);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.7);o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o.start(t);o2.start(t);o.stop(t+.75);o2.stop(t+.75)}
-  function lead(f,t,d,v){var o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter(),l=ctx.createOscillator(),lg=ctx.createGain();o.type='sawtooth';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=1700;l.frequency.value=5.5;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.007,t+.18);l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.setValueAtTime(v,t+d-.06);g.gain.exponentialRampToValueAtTime(.0005,t+d+.08);o.connect(lp);lp.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+d+.1);l.stop(t+d+.1)}
-  var nb;function clop(t,v){if(!nb){var n=ctx.sampleRate*.05,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);nb=buf}var s=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;bp.type='bandpass';bp.frequency.value=700;bp.Q.value=2.5;g.gain.value=v;s.connect(bp);bp.connect(g);g.connect(master);s.start(t)}
-  function tick(gn){if(gn!==gen||!on||paused)return;
-    while(nextT<ctx.currentTime+.45){
-      var bar=BARS[(step/6|0)%4],k=step%6,t=nextT;
-      if(k===0||k===3)pluck(F(M[bar.bass]),t,.22);
-      if(k===1)pluck(F(M[bar.ch[3]]),t,.1);if(k===2)pluck(F(M[bar.ch[1]]),t,.11);if(k===4)pluck(F(M[bar.ch[2]]),t,.1);if(k===5)pluck(F(M[bar.ch[3]]),t,.11);
-      if(CL.indexOf(k)>-1)clop(t,k===3?.5:.32);
-      bar.lead.forEach(function(L){if(L[0]===k)lead(F(M[L[1]]),t,L[2]*E,.045)});
-      nextT+=E;step++;
-    }
-    timer=setTimeout(function(){tick(gn)},100)}
-  function start(){if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();stop();step=0;nextT=ctx.currentTime+.1;tick(gen)}
-  function stop(){clearTimeout(timer);gen++}
-  btn.addEventListener('click',function(){on=!on;btn.textContent=on?'Sound: on':'Sound: off';btn.setAttribute('aria-pressed',on);if(on&&!paused)start();else stop()});
-  window.__tune={pause:function(p){paused=p;if(on){p?stop():start()}},turnOff:function(){if(on){on=false;btn.textContent='Sound: off';btn.setAttribute('aria-pressed',false);stop()}}};
-  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(on&&!paused)start()});
+  document.getElementById('b-pause').addEventListener('click',function(e){var p=!window.__px.paused;window.__px.paused=p;e.target.textContent=p?'Play':'Pause';e.target.setAttribute('aria-pressed',p);window.__px.draw()});
 })();
 </script>
 </body>
